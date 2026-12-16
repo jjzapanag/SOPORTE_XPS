@@ -133,6 +133,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .prog i{display:block;height:100%;background:var(--acc);width:0}
 #gob{display:block;width:100%;margin-top:16px;min-height:56px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-family:"Barlow Condensed";font-size:24px;letter-spacing:.2px}
 #gob[hidden]{display:none}
+.sndt{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.sndt button{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:600}
+.sndt span[hidden]{display:none}
 @media(max-width:860px){#gob{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));width:auto;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.25)}body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}.stage svg{max-height:40vh}}
 .restday{padding:20px;background:var(--card);border-radius:14px}
 </style>
@@ -153,6 +156,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
    <div class="prog"><i id="bar"></i></div>
    <div class="small" id="ptxt"></div>
    <button type="button" id="gob">Empezar entrenamiento</button>
+   <div class="sndt"><button type="button" id="ptest">Probar sonido</button><span id="ptestmsg" class="small" hidden>¿No lo escuchaste? Sube el volumen con los botones laterales. Si sigue mudo, abre la página en Safari.</span></div>
   </section>
  </div>
 </main>
@@ -1009,7 +1013,41 @@ function build(){
 let RUN=null,tick=null,ac=null,wl=null,lastB=-1,snd=store.get('snd',true);
 const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+pad(s%60)};
 const runKey=()=>'run_'+ymd(dateOf(sel))+'_'+phase;
-function beep(f,d){if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.3,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.start();o.stop(ac.currentTime+d)}catch(e){}try{navigator.vibrate&&navigator.vibrate(d>.3?400:120)}catch(e){}}
+/* Sonido compatible con iPhone: archivos WAV generados + reproducción multimedia (suena aunque el iPhone esté en silencio) */
+function wavURL(tones){
+ const sr=22050,parts=tones.map(([f,d,g])=>[f,Math.round(sr*d),g]),n=parts.reduce((a,p)=>a+p[1],0),buf=new ArrayBuffer(44+n*2),v=new DataView(buf);
+ const w=(o,str)=>{for(let i=0;i<str.length;i++)v.setUint8(o+i,str.charCodeAt(i))};
+ w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+ let o=44;parts.forEach(([f,len,g])=>{for(let i=0;i<len;i++){const t=i/sr,env=f?Math.min(1,i/200)*Math.min(1,(len-i)/600):0;v.setInt16(o,Math.round(Math.sin(2*Math.PI*f*t)*env*g*32767),true);o+=2}});
+ return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}));
+}
+const SND={};
+try{
+ SND.cnt=new Audio(wavURL([[880,.14,.8]]));
+ SND.go=new Audio(wavURL([[1175,.5,.9]]));
+ SND.next=new Audio(wavURL([[784,.1,.8],[0,.05,0],[1047,.14,.8]]));
+ SND.fin=new Audio(wavURL([[784,.18,.85],[0,.06,0],[988,.18,.85],[0,.06,0],[1319,.45,.9]]));
+ Object.values(SND).forEach(a=>{a.preload='auto';a.setAttribute('playsinline','')});
+}catch(e){}
+let unlocked=false;
+function unlockAudio(){
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch(e){}
+ if(unlocked)return;unlocked=true;
+ Object.values(SND).forEach(a=>{try{a.muted=true;const p=a.play();if(p)p.then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(()=>{a.muted=false;unlocked=false})}catch(e){a.muted=false}});
+}
+['pointerdown','touchend','click'].forEach(x=>document.addEventListener(x,unlockAudio,{capture:true,passive:true}));
+function webBeep(f,d){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.35,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function sound(k,f,d){
+ if(!snd)return;const a=SND[k];
+ if(a){try{a.muted=false;a.currentTime=0;const p=a.play();if(p)p.catch(()=>webBeep(f,d));return}catch(e){}}
+ webBeep(f,d);
+}
+function beep(f,d){
+ const k=d>=.4?'go':f===740?'cnt':f===660?'fin':'next';
+ if(k==='fin'){sound('fin',990,.6);return}
+ sound(k,f,d);try{navigator.vibrate&&navigator.vibrate(d>.3?400:120)}catch(e){}
+}
 async function wake(on){try{if(on&&navigator.wakeLock&&!wl)wl=await navigator.wakeLock.request('screen');if(!on&&wl){await wl.release();wl=null}}catch(e){wl=null}}
 document.addEventListener('visibilitychange',()=>{if(RUN&&document.visibilityState==='visible'){wl=null;wake(true)}});
 const SETSEC=45,stepDur=s=>s.sec||SETSEC;
@@ -1049,7 +1087,7 @@ function finish(){
  clearInterval(tick);clockOff();store.set(runKey(),{i:RUN.S.length});
  $('run').className='k-rest';$('rkind').textContent='Entrenamiento completo';$('rname').textContent='¡Bien hecho!';
  $('rinfo').textContent='Gym: '+fmtL(RUN.acc/1000)+' en total · '+fmtL(RUN.ex/1000)+' de ejercicio y '+fmtL(RUN.rs/1000)+' de descanso. Ahora toca la piscina: '+POOL[WEEK[sel].p].n+'.';$('rtime').textContent='✓';$('rlab').textContent='Sesión terminada';$('rmach').toggleAttribute('hidden',true);$('rfig').toggleAttribute('hidden',false);$('rarc').style.strokeDashoffset=0;$('rnext').textContent='';$('rstep').textContent='';
- $('rmain').textContent='Cerrar';RUN.done=true;sess();beep(660,.2);setTimeout(()=>beep(990,.5),250);renderList();
+ $('rmain').textContent='Cerrar';RUN.done=true;sess();beep(660,.2);renderList();
 }
 function paint(){
  const S=RUN.S,s=S[RUN.i],ex=EX[s.id],nx=S.slice(RUN.i+1).find(x=>x.t!=='rest');
@@ -1102,7 +1140,8 @@ $('rskip').addEventListener('click',()=>{if(RUN&&!RUN.done)next()});
 $('rback').addEventListener('click',()=>{if(RUN&&!RUN.done&&RUN.i>0){accrue();RUN.i--;startStep()}});
 $('rplus').addEventListener('click',()=>{if(!RUN||RUN.done)return;const s=RUN.S[RUN.i];if(!s.sec)return;if(RUN.paused)RUN.left+=15;else RUN.end+=15000;s.sec+=15;save();upd()});
 const sndBtn=()=>{$('rsnd').textContent='Sonido: '+(snd?'sí':'no');$('rsnd').setAttribute('aria-pressed',snd)};sndBtn();
-$('rsnd').addEventListener('click',()=>{snd=!snd;store.set('snd',snd);sndBtn();if(snd)beep(880,.1)});
+$('rsnd').addEventListener('click',()=>{snd=!snd;store.set('snd',snd);sndBtn();if(snd){unlockAudio();setTimeout(()=>sound('next',880,.1),60)}});
+$('ptest').addEventListener('click',()=>{snd=true;store.set('snd',true);sndBtn();unlockAudio();setTimeout(()=>sound('go',1175,.5),60);$('ptestmsg').hidden=false});
 document.addEventListener('keydown',e=>{if(!RUN)return;if(e.key==='Escape')closeRun();if(e.key===' '&&e.target===document.body){e.preventDefault();$('rmain').click()}});
 
 /* ---------- Peso ---------- */
