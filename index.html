@@ -90,6 +90,23 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .stage .arh{fill:var(--ink);opacity:.7}
 .stage .ang{stroke:var(--ink);stroke-width:1.3;fill:none;opacity:.6}
 .stage .angt{fill:var(--ink);font:700 10px Barlow,sans-serif}
+.cue b{display:block}
+.mcard{margin:12px 0;background:var(--card);border-radius:14px;padding:12px 12px 10px}
+.mcard figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+.mcard figcaption b{color:var(--ink)}
+.msvg{width:100%;height:auto;display:block;--frm:light-dark(#38434a,#8d9ba3);--frh:light-dark(#6c7a82,#c3cdd2);--pad:light-dark(#1c2226,#0b0e10);--padh:light-dark(#46525a,#323c43);--tow:light-dark(#d3d9dc,#3d4950);--plt:light-dark(#66737a,#a7b3b9)}
+.msvg .mf{stroke:var(--frm);stroke-linecap:round;fill:none}
+.msvg .mfh{stroke:var(--frh);stroke-linecap:round;fill:none;opacity:.7}
+.msvg .mf2{fill:var(--frm)}
+.msvg .mp{fill:var(--pad)}.msvg .mph{fill:var(--padh)}
+.msvg .mt{fill:var(--tow);stroke:var(--frm);stroke-width:2}
+.msvg .mpl{fill:var(--plt)}.msvg .mring{fill:none;stroke:var(--frm);stroke-width:1.5}
+.msvg .mo{fill:var(--acc)}.msvg .mos{stroke:var(--acc);stroke-linecap:round;fill:none}
+.msvg .mc{stroke:var(--frm);stroke-width:1.6;fill:none}
+.msvg .mg{fill:rgba(0,0,0,.09)}
+.msvg .ml{fill:var(--ink);font:600 12px Barlow,sans-serif}
+.msvg .mll{stroke:var(--mut);stroke-width:1;fill:none}
+#run .msvg{--frm:rgba(255,255,255,.85);--frh:#fff;--tow:rgba(255,255,255,.25);--plt:rgba(255,255,255,.6);--acc:#ffd23f}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:13px;color:var(--mut)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
 .stage .stk{fill:var(--mach)}
@@ -285,6 +302,28 @@ form button{min-height:44px;align-self:end;padding:0 18px;border-radius:10px;bor
 .rsess{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px;text-align:center;background:rgba(0,0,0,.18);border-radius:12px;padding:6px 4px}
 .rsess span{display:block;font-size:13px;opacity:.85}
 .rsess b{font-family:"Barlow Condensed";font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.rsplit{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.rsplit div{display:flex;justify-content:space-between;align-items:baseline;border-radius:10px;padding:4px 12px;border:2px solid transparent}
+.rsplit span{font-size:14px;font-weight:600}
+.rsplit b{font-family:"Barlow Condensed";font-size:24px;font-variant-numeric:tabular-nums}
+.rsplit .rex{background:rgba(255,106,43,.28)}
+.rsplit .rrs{background:rgba(120,225,240,.22)}
+#run.k-set .rex,#run.k-work .rex,#run.k-cardio .rex{border-color:#fff}
+#run.k-rest .rrs{border-color:#fff}
+#run.k-work .rex{background:rgba(0,0,0,.22)}
+.rlab{position:absolute;left:0;right:0;top:69%;text-align:center;font-size:15px;font-weight:600;opacity:.95}
+#run.k-rest .ra{stroke:#a9f1fa}
+#run .msvg{width:100%;max-height:22vh}
+svg[hidden]{display:none!important}
+#run .rbody{overflow:hidden;justify-content:space-evenly;gap:2px}
+#run #rname{font-size:clamp(24px,6.8vw,38px)}
+#run #rinfo{font-size:16px}
+#run .ring{width:min(54vw,25vh,240px);margin:4px 0}
+#run #rtime{font-size:clamp(48px,14vw,72px)}
+#run .rst svg{max-height:19vh}
+#run #rnext{font-size:14px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#run .rsess{margin-top:6px;padding:4px}
+#run .rsess b{font-size:22px}
 .rbar{height:6px;border-radius:3px;background:rgba(255,255,255,.22);margin-top:6px;overflow:hidden}
 .rbar i{display:block;height:100%;background:#fff;width:0;transition:width .3s}
 .rbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;min-height:0}
@@ -312,13 +351,17 @@ form button{min-height:44px;align-self:end;padding:0 18px;border-radius:10px;bor
   <div><span>Falta aprox.</span><b id="rrem">0:00</b></div>
   <div><span>Total aprox.</span><b id="rtot">0:00</b></div>
  </div>
+ <div class="rsplit">
+  <div class="rex"><span>Ejercicio</span><b id="rex">0:00</b></div>
+  <div class="rrs"><span>Descanso</span><b id="rrs">0:00</b></div>
+ </div>
  <div class="rbar"><i id="rbi"></i></div>
  <div class="rbody">
   <div id="rkind"></div>
   <h2 id="rname"></h2>
   <div id="rinfo"></div>
-  <div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="rb" cx="100" cy="100" r="88"/><circle id="rarc" class="ra" cx="100" cy="100" r="88" stroke-dasharray="552.9" stroke-dashoffset="0"/></svg><output id="rtime" aria-live="off">0:00</output></div>
-  <div class="stage rst"><svg id="rfig" viewBox="0 0 480 180" aria-hidden="true"></svg></div>
+  <div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="rb" cx="100" cy="100" r="88"/><circle id="rarc" class="ra" cx="100" cy="100" r="88" stroke-dasharray="552.9" stroke-dashoffset="0"/></svg><output id="rtime" aria-live="off">0:00</output><span id="rlab" class="rlab"></span></div>
+  <div class="stage rst"><svg id="rfig" viewBox="0 0 480 180" aria-hidden="true"></svg><svg id="rmach" class="msvg" viewBox="0 0 320 200" role="img" aria-label="Máquina siguiente" hidden></svg></div>
   <div id="rnext"></div>
  </div>
  <div class="rctl">
@@ -812,9 +855,74 @@ let t0=performance.now(),lastHalf=-1;
 function loop(ts){
  if(RUN&&RUN.S[RUN.i]&&EX[RUN.S[RUN.i].id]){const ex=EX[RUN.S[RUN.i].id];const per=ex.cardio?1400:3200,ph2=(ts%per)/per;ARR=ph2<.5?1:0;frame(ex,RM?1:0.5-0.5*Math.cos(ph2*2*Math.PI),$('rfig'))}
  else if(cur){const ex=EX[cur];const per=ex.cardio?1400:3200;const ph=((ts-t0)%per)/per;const t=0.5-0.5*Math.cos(ph*2*Math.PI);ARR=ph<.5?1:0;frame(ex,RM?1:t);
-  const half=ph<0.5?0:1;if(half!==lastHalf){lastHalf=half;$('cue').textContent=RM?ex.cue.join(' → '):ex.cue[half]}}
+  }
  if(!RM)requestAnimationFrame(loop);
 }
+
+/* ---------- Ilustraciones de máquinas ---------- */
+const T=(x1,y1,x2,y2,w=8)=>`<line class="mf" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="${w}"/><line class="mfh" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="${Math.max(1.2,w*.24)}" transform="translate(${(-w*.2).toFixed(1)} ${(-w*.2).toFixed(1)})"/>`;
+const PD=(x,y,w,h,r=0)=>`<g transform="rotate(${r} ${x+w/2} ${y+h/2})"><rect class="mp" x="${x}" y="${y}" width="${w}" height="${h}" rx="${(Math.min(w,h)/2.4).toFixed(1)}"/><rect class="mph" x="${x+3}" y="${y+2}" width="${Math.max(2,w-6)}" height="${Math.max(2,h*.22).toFixed(1)}" rx="${(Math.min(w,h)*.11).toFixed(1)}"/></g>`;
+const ST=(x,y,w,h)=>{let s=`<rect class="mt" x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/><rect class="mp" x="${x+w*.28}" y="${y+14}" width="${w*.44}" height="${h-34}" rx="3"/>`;
+ for(let i=0;i<10;i++)s+=`<rect class="mpl" x="${x+w*.28+2}" y="${y+h-26-i*6}" width="${w*.44-4}" height="4.5" rx="1"/>`;
+ return s+`<circle class="mo" cx="${x+w*.5}" cy="${y+h-26-4*6+2}" r="3.2"/><rect class="mf2" x="${x-2}" y="${y-4}" width="${w+4}" height="9" rx="4"/>`};
+const PL=(cx,cy,r)=>`<circle class="mpl" cx="${cx}" cy="${cy}" r="${r}"/><circle class="mring" cx="${cx}" cy="${cy}" r="${(r*.72).toFixed(1)}"/><circle class="mf2" cx="${cx}" cy="${cy}" r="${(r*.2).toFixed(1)}"/>`;
+const PU=(cx,cy,r=7)=>`<circle class="mt" cx="${cx}" cy="${cy}" r="${r}"/><circle class="mf2" cx="${cx}" cy="${cy}" r="2.2"/>`;
+const RL=(cx,cy,r=8)=>`<circle class="mp" cx="${cx}" cy="${cy}" r="${r}"/><circle class="mph" cx="${cx-r*.3}" cy="${cy-r*.3}" r="${r*.35}"/>`;
+const OR=(x1,y1,x2,y2,w=5)=>`<line class="mos" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="${w}"/>`;
+const CB=d=>`<path class="mc" d="${d}"/>`;
+const LB=(x,y,tx,ty,t,a='start')=>`<path class="mll" d="M${x} ${y}L${tx} ${ty}"/><circle class="mo" cx="${x}" cy="${y}" r="2.8"/><text class="ml" x="${tx+(a==='start'?4:-4)}" y="${ty+4}" text-anchor="${a}">${t}</text>`;
+const GR=(cx,w)=>`<ellipse class="mg" cx="${cx}" cy="181" rx="${w}" ry="6"/>`;
+const DB=(x,y,r=0,s=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><rect class="mf2" x="-13" y="-2.5" width="26" height="5" rx="2"/><rect class="mp" x="-24" y="-10" width="12" height="20" rx="3"/><rect class="mp" x="12" y="-10" width="12" height="20" rx="3"/><rect class="mph" x="-22" y="-8" width="8" height="4" rx="1.5"/><rect class="mph" x="14" y="-8" width="8" height="4" rx="1.5"/></g>`;
+function BENCH(ang,extra){
+ let s=GR(140,100)+T(70,178,210,178,7)+T(96,140,86,178,7)+T(150,140,156,178,7);
+ if(ang===0)s+=PD(60,124,130,15);
+ else{const c=Math.cos(ang*Math.PI/180),sn=Math.sin(ang*Math.PI/180),cx=118-40*c,cy=131-40*sn;
+  s+=T(118,140,108,156,6)+PD(118,124,58,15)+PD(cx-40,cy-7.5,80,15,ang)+`<line class="mos" x1="92" y1="166" x2="138" y2="166" stroke-width="3" stroke-dasharray="5 5"/>`}
+ return s+(extra||'');
+}
+const MACH={
+ prensa45:()=>GR(160,140)+T(30,178,290,178,7)+T(270,40,290,178,6)+T(110,176,275,36,10)+T(80,120,70,178,6)+T(118,140,124,178,6)+PD(37,92,70,18,50)+PD(92,124,44,16,-20)+T(184,98,208,114,8)+T(206,112,222,100,5)+PL(226,96,24)+PD(170,58,16,66,-40)+OR(120,117,134,111)
+  +LB(176,66,150,26,'Plataforma','end')+LB(126,114,58,152,'Seguros','end')+LB(232,108,236,140,'Discos')+LB(52,84,30,42,'Respaldo'),
+ prensaH:()=>GR(160,140)+ST(18,40,42,138)+T(20,178,290,178,7)+T(70,150,250,150,7)+PD(54,62,18,80,22)+PD(84,124,58,14,-8)+T(110,138,112,150,6)+PD(220,62,16,84)+T(228,146,240,178,7)+OR(96,134,112,134)
+  +LB(228,70,250,40,'Plataforma')+LB(66,80,90,40,'Respaldo ajustable')+LB(104,134,130,166,'Agarres')+LB(40,70,30,20,'Peso'),
+ ext:()=>GR(140,120)+ST(18,40,42,138)+T(20,178,250,178,7)+T(60,150,120,150,7)+PD(96,52,16,72,-6)+PD(100,122,76,14)+T(140,136,140,178,7)+OR(118,134,132,140)+T(178,124,188,162,7)+`<circle class="mo" cx="178" cy="124" r="6"/><circle class="mf2" cx="178" cy="124" r="2"/>`+RL(190,164,9)
+  +LB(178,124,214,104,'Eje = rodilla')+LB(196,160,226,146,'Rodillo')+LB(106,56,138,30,'Respaldo')+LB(39,60,60,14,'Selector de peso'),
+ curl:()=>GR(140,120)+ST(18,40,42,138)+T(20,178,250,178,7)+T(60,150,120,150,7)+PD(96,52,16,72,-6)+PD(100,122,70,14)+T(136,136,136,178,7)+T(178,124,212,130,7)+`<circle class="mo" cx="178" cy="124" r="6"/><circle class="mf2" cx="178" cy="124" r="2"/>`+RL(214,130,9)+T(168,100,176,122,5)+PD(144,92,46,14)
+  +LB(170,96,200,70,'Rodillo de muslo')+LB(178,124,198,158,'Eje = rodilla')+LB(220,128,244,104,'Rodillo')+LB(39,60,60,14,'Selector de peso'),
+ pecho:()=>GR(140,120)+ST(18,40,42,138)+T(20,178,240,178,7)+T(60,150,110,150,7)+T(40,30,120,22,7)+PU(120,22,6)+PD(96,48,16,80)+PD(98,124,62,14)+T(128,138,128,178,7)+`<circle class="mo" cx="128" cy="148" r="4.5"/>`+T(120,22,166,74,8)+OR(167,66,169,96,6)+T(150,170,166,156,5)+OR(162,158,172,152,5)
+  +LB(169,84,198,70,'Manijas')+LB(128,148,98,166,'Asiento','end')+LB(170,154,202,140,'Pedal de ayuda')+LB(104,60,80,8,'Respaldo','end'),
+ lateral:()=>GR(140,110)+ST(18,40,42,138)+T(20,178,220,178,7)+T(60,152,120,152,7)+PD(100,130,58,14)+T(128,144,128,178,7)+T(62,40,128,58,7)+`<circle class="mo" cx="128" cy="62" r="6"/><circle class="mf2" cx="128" cy="62" r="2"/>`+PD(120,68,16,48)+OR(128,116,128,126,6)+PD(160,58,14,58)+T(167,116,160,152,6)
+  +LB(128,62,160,30,'Eje = hombro')+LB(128,104,176,140,'Almohadilla')+LB(170,86,200,96,'Apoyo de pecho'),
+ jalon:()=>GR(170,120)+ST(232,30,42,148)+T(70,178,280,178,7)+T(252,24,120,24,7)+PU(120,28,7)+CB('M120 35L124 72')+`<path class="mf" d="M84 74Q92 78 124 74Q156 70 166 64" stroke-width="5"/>`+OR(84,74,92,77,6)+OR(158,67,166,63,6)+PD(96,134,64,14)+T(128,148,128,178,7)+T(128,160,232,160,6)+T(150,116,136,142,5)+RL(150,114,9)
+  +LB(88,76,40,44,'Barra ancha')+LB(142,118,60,112,'Rodillo','end')+LB(253,100,222,92,'Selector','end'),
+ remo:()=>GR(160,130)+ST(250,40,42,138)+T(40,178,292,178,7)+T(40,150,192,150,8)+T(50,150,46,178,6)+T(182,150,188,178,6)+PD(52,136,72,14)+PD(188,116,14,40,-14)+PU(244,156,7)+CB('M244 156L160 138')+`<path class="mos" d="M152 132L160 138L152 144" stroke-width="5"/>`
+  +LB(194,122,178,96,'Apoyo de pies','end')+LB(156,138,120,118,'Agarre en V','end')+LB(70,138,30,100,'Asiento')+LB(244,156,226,166,'Polea baja','end'),
+ triceps:()=>GR(180,70)+ST(170,24,44,154)+T(150,178,240,178,7)+PU(166,34,7)+`<rect class="mo" x="172" y="28" width="8" height="12" rx="2"/>`+CB('M164 41L150 100')+`<path class="mos" d="M150 100L142 122M150 100L158 122" stroke-width="4"/>`+RL(142,124,4)+RL(158,124,4)
+  +LB(166,34,120,22,'Polea arriba','end')+LB(146,114,108,132,'Cuerda','end')+LB(214,104,240,94,'Selector'),
+ crunch:()=>GR(140,110)+ST(18,40,42,138)+T(20,178,220,178,7)+T(60,150,120,150,7)+PD(98,58,16,66,-8)+PD(108,124,60,14)+T(138,138,138,178,7)+`<circle class="mo" cx="106" cy="122" r="4.5"/>`+T(108,62,128,42,5)+OR(126,42,138,48,6)+T(166,138,172,160,5)+RL(174,162,8)
+  +LB(134,46,160,24,'Manijas')+LB(176,158,202,140,'Rodillos de pies')+LB(106,122,70,110,'Asiento','end'),
+ hiper:()=>GR(140,120)+T(30,178,250,178,7)+T(60,172,206,86,8)+T(206,86,222,178,6)+PD(182,60,54,18,-45)+RL(92,148,7)+RL(104,138,7)+PD(54,152,36,9,-45)+`<circle class="mo" cx="150" cy="119" r="4.5"/>`
+  +LB(210,66,240,40,'Almohadilla: bajo la cadera')+LB(98,140,70,112,'Rodillos (tobillos)','end')+LB(150,119,176,140,'Ajuste de altura'),
+ abd:()=>GR(160,90)+`<rect class="mt" x="134" y="10" width="52" height="34" rx="5"/>`+T(110,178,210,178,7)+PD(136,40,48,62)+PD(124,104,72,16)+T(160,120,160,178,7)+T(160,150,116,120,7)+T(160,150,204,120,7)+PD(102,96,14,40)+PD(204,96,14,40)+OR(212,150,226,140,6)
+  +LB(108,124,90,160,'Por fuera','end')+LB(222,142,236,120,'Palanca')+LB(160,48,200,22,'Respaldo'),
+ add:()=>GR(160,90)+`<rect class="mt" x="134" y="10" width="52" height="34" rx="5"/>`+T(110,178,210,178,7)+PD(136,40,48,62)+PD(124,104,72,16)+T(160,120,160,178,7)+T(160,150,122,124,7)+T(160,150,198,124,7)+PD(114,100,12,36)+PD(194,100,12,36)+OR(212,150,226,140,6)
+  +LB(118,124,90,160,'Por dentro','end')+LB(222,142,236,120,'Palanca')+LB(160,48,200,22,'Respaldo'),
+ banca:()=>GR(140,110)+T(72,178,82,40,7)+T(96,178,88,44,5)+PD(70,118,132,14)+T(96,132,90,178,7)+T(186,132,192,178,7)+`<path class="mos" d="M78 58h14v-9" stroke-width="4"/>`+PL(90,56,30)
+  +LB(110,40,140,22,'Barra 20 kg + discos')+LB(84,104,56,124,'Soportes','end')+LB(160,118,178,100,'Banco plano'),
+ b30:()=>BENCH(30,DB(230,170)+DB(272,170))+LB(80,110,40,66,'Respaldo a 30°')+LB(120,166,150,150,'Ajuste')+LB(252,160,300,128,'Mancuernas','end'),
+ b85:()=>BENCH(85,DB(230,170)+DB(272,170))+LB(114,70,30,30,'Respaldo vertical')+LB(120,166,150,150,'Ajuste')+LB(252,160,300,128,'Mancuernas','end'),
+ bflat1:()=>BENCH(0,DB(250,170))+LB(124,126,150,100,'Banco plano')+LB(252,160,300,130,'Mancuerna','end'),
+ rack:()=>GR(160,120)+T(60,120,264,112,6)+T(60,150,264,142,6)+T(64,120,58,178,7)+T(260,112,266,178,7)+DB(84,110,-2,.75)+DB(124,109,-2,.8)+DB(168,107,-2,.85)+DB(214,105,-2,.9)+DB(90,140,-2,.85)+DB(140,138,-2,.9)+DB(196,136,-2,.95)+DB(244,134,-2,1)
+  +LB(124,104,40,70,'Elige 2 iguales')+LB(244,124,300,90,'Más pesadas','end'),
+ cinta:()=>GR(160,140)+`<path class="mp" d="M30 168L252 152L254 164L32 179Z"/>`+`<rect class="mt" x="236" y="140" width="50" height="30" rx="10"/>`+T(262,146,272,62,8)+T(272,72,200,78,5)+`<rect class="mt" x="232" y="40" width="70" height="28" rx="7"/><rect class="mp" x="242" y="46" width="34" height="14" rx="3"/>`+`<circle class="mo" cx="288" cy="54" r="4"/>`+CB('M288 58Q284 96 250 110')
+  +LB(150,160,40,130,'Cinta: inclinación 4–8 %')+LB(258,48,236,20,'Consola: velocidad','end')+LB(288,54,300,90,'Clip','end'),
+ eliptica:()=>GR(150,130)+T(40,178,260,178,7)+`<rect class="mt" x="34" y="118" width="74" height="56" rx="24"/>`+T(96,160,214,150,7)+PD(120,144,38,8,-4)+PD(172,140,38,8,-4)+T(228,178,244,62,8)+T(238,118,214,40,5)+OR(212,40,208,62,6)+`<rect class="mt" x="232" y="34" width="46" height="24" rx="6"/>`
+  +LB(140,146,120,112,'Pedales','end')+LB(212,50,180,26,'Manijas móviles','end')+LB(266,46,290,80,'Consola','end'),
+ bici:()=>GR(160,110)+T(70,178,252,178,7)+`<path class="mt" d="M100 176Q96 120 130 104L200 92Q244 92 246 140L246 176Z"/>`+T(118,104,112,70,7)+PD(92,60,38,11)+T(220,96,232,50,7)+T(232,50,212,46,6)+`<rect class="mt" x="222" y="26" width="38" height="20" rx="5"/>`+`<circle class="mf2" cx="170" cy="140" r="10"/>`+OR(170,140,184,156,5)
+  +LB(110,62,40,30,'Sillín: a la altura de tu cadera')+LB(240,34,280,70,'Resistencia','end')+LB(182,154,212,162,'Pedal')
+};
+const MK={prensa45:'prensa45',prensaH:'prensaH',ext:'ext',curl:'curl',pecho:'pecho',lateral:'lateral',jalon:'jalon',remo:'remo',biceps:'b85',triceps:'triceps',crunch:'crunch',hiper:'hiper',abd:'abd',add:'add',banca:'banca',inclMan:'b30',hombroMan:'b85',goblet:'bflat1',remoMan:'bflat1',rdl:'rack',cinta:'cinta',eliptica:'eliptica',bici:'bici'};
+const machSvg=id=>{try{return MACH[MK[id]]()}catch(e){return''}};
 
 /* ---------- Render ---------- */
 function renderPhases(){
@@ -847,9 +955,11 @@ function renderList(){
 function markCur(){document.querySelectorAll('#exs button').forEach(b=>b.setAttribute('aria-current',b.dataset.id===cur))}
 function renderDet(){
  const e=EX[cur];const it=PLAN[WEEK[sel].g].it.find(x=>x[0]===cur);const r=it?it[1]:'fin';
+ $('cue').textContent=e.cue.join(' / ');
  $('cue2').textContent=e.m+' · foto '+e.pg+' del PDF';
  $('det').innerHTML=`<h3>${e.n}</h3><span class="mach">${e.m}</span> <span class="small">· trabaja: ${e.mus}</span>
  <div class="rx">${it?RX[r][phase]:'Opcional: 30–45 min suave'}</div>
+ <figure class="mcard"><svg class="msvg" viewBox="0 0 320 200" role="img" aria-label="Ilustración de la máquina: ${e.m}">${machSvg(cur)}</svg><figcaption><b>Tu máquina:</b> ${e.m}. Búscala en la foto ${e.pg} del PDF.</figcaption></figure>
  <ol>${e.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
  <div class="note">${e.tip}</div>
  <div class="small">Si está ocupada: ${e.alt}</div>`;
@@ -911,14 +1021,19 @@ function sessRem(){
  for(let j=RUN.i+1;j<S.length;j++)cur+=stepDur(S[j]);
  return Math.max(0,cur);
 }
+function accrue(){
+ if(!RUN||RUN.done||!RUN.since)return;const now=Date.now(),d=now-(RUN.mk||now);
+ if(RUN.S[RUN.i].t==='rest')RUN.rs+=d;else RUN.ex+=d;RUN.mk=now;
+}
 function sess(){
- if(!RUN)return;const el=sessEl(),rem=RUN.done?0:sessRem(),tot=el+rem;
+ if(!RUN)return;accrue();const el=sessEl(),rem=RUN.done?0:sessRem(),tot=el+rem;
  $('rel').textContent=fmtL(el);$('rrem').textContent=fmtL(rem);$('rtot').textContent=fmtL(tot);
+ $('rex').textContent=fmtL(RUN.ex/1000);$('rrs').textContent=fmtL(RUN.rs/1000);
  $('rbi').style.width=(tot?Math.min(100,el/tot*100):0)+'%';
 }
-function clockOn(){if(RUN&&!RUN.since)RUN.since=Date.now()}
-function clockOff(){if(RUN&&RUN.since){RUN.acc+=Date.now()-RUN.since;RUN.since=null}}
-function save(){if(RUN)store.set(runKey(),{i:RUN.i,end:RUN.end,start:RUN.start,paused:RUN.paused,left:RUN.left,acc:RUN.acc+(RUN.since?Date.now()-RUN.since:0)})}
+function clockOn(){if(RUN&&!RUN.since){RUN.since=Date.now();RUN.mk=RUN.since}}
+function clockOff(){if(RUN&&RUN.since){accrue();RUN.acc+=Date.now()-RUN.since;RUN.since=null}}
+function save(){if(RUN)store.set(runKey(),{i:RUN.i,end:RUN.end,start:RUN.start,paused:RUN.paused,left:RUN.left,acc:RUN.acc+(RUN.since?Date.now()-RUN.since:0),ex:RUN.ex,rs:RUN.rs})}
 function startStep(){
  const s=RUN.S[RUN.i];RUN.paused=false;lastB=-1;
  if(s.sec){RUN.end=Date.now()+s.sec*1000}else{RUN.start=Date.now()}
@@ -926,14 +1041,14 @@ function startStep(){
 }
 function markDone(k){if(!k)return;const d=store.get(doneKey(),[]);if(!d.includes(k)){d.push(k);store.set(doneKey(),d)}}
 function next(){
- const s=RUN.S[RUN.i];markDone(s.k);
+ const s=RUN.S[RUN.i];markDone(s.k);accrue();
  if(RUN.i>=RUN.S.length-1){finish();return}
  RUN.i++;beep(880,.12);startStep();
 }
 function finish(){
  clearInterval(tick);clockOff();store.set(runKey(),{i:RUN.S.length});
  $('run').className='k-rest';$('rkind').textContent='Entrenamiento completo';$('rname').textContent='¡Bien hecho!';
- $('rinfo').textContent='Tiempo total de gym: '+fmtL(RUN.acc/1000)+'. Ahora toca la piscina: '+POOL[WEEK[sel].p].n+'.';$('rtime').textContent='✓';$('rarc').style.strokeDashoffset=0;$('rnext').textContent='';$('rstep').textContent='';
+ $('rinfo').textContent='Gym: '+fmtL(RUN.acc/1000)+' en total · '+fmtL(RUN.ex/1000)+' de ejercicio y '+fmtL(RUN.rs/1000)+' de descanso. Ahora toca la piscina: '+POOL[WEEK[sel].p].n+'.';$('rtime').textContent='✓';$('rlab').textContent='Sesión terminada';$('rmach').toggleAttribute('hidden',true);$('rfig').toggleAttribute('hidden',false);$('rarc').style.strokeDashoffset=0;$('rnext').textContent='';$('rstep').textContent='';
  $('rmain').textContent='Cerrar';RUN.done=true;sess();beep(660,.2);setTimeout(()=>beep(990,.5),250);renderList();
 }
 function paint(){
@@ -946,6 +1061,10 @@ function paint(){
  $('rnext').textContent=s.t==='set'?'Toca "Serie hecha" al terminar':nx?'Después: '+EX[nx.id].n+' · '+nx.info:'Último paso';
  $('rmain').textContent=s.t==='set'?'Serie hecha':(RUN.paused?'Seguir':'Pausa');
  $('rplus').disabled=!s.sec;
+ $('rlab').textContent={set:'Tiempo de tu serie',work:'Tiempo de ejercicio',cardio:'Tiempo de cardio',rest:'Tiempo de descanso'}[s.t];
+ const showM=s.t==='rest'&&s.info.startsWith('Ve');
+ $('rmach').toggleAttribute('hidden',!showM);$('rfig').toggleAttribute('hidden',showM);
+ if(showM)$('rmach').innerHTML=machSvg(s.id);
  if(RM)frame(ex,1,$('rfig'));
  upd();
 }
@@ -963,8 +1082,8 @@ function openRun(){
  const S=build();if(!S.length)return;
  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}
  const sv=store.get(runKey(),null);
- RUN={S,i:0,paused:false,acc:0,since:null};
- if(sv&&sv.i>0&&sv.i<S.length){RUN.i=sv.i;RUN.acc=sv.acc||0;if(sv.paused){RUN.paused=true;RUN.left=sv.left}else{RUN.end=sv.end;RUN.start=sv.start}}
+ RUN={S,i:0,paused:false,acc:0,since:null,ex:0,rs:0};
+ if(sv&&sv.i>0&&sv.i<S.length){RUN.i=sv.i;RUN.acc=sv.acc||0;RUN.ex=sv.ex||0;RUN.rs=sv.rs||0;if(sv.paused){RUN.paused=true;RUN.left=sv.left}else{RUN.end=sv.end;RUN.start=sv.start}}
  if(!RUN.paused)clockOn();
  $('run').hidden=false;document.body.style.overflow='hidden';wake(true);
  if(RUN.end||RUN.start||RUN.paused){paint()}else startStep();
@@ -974,13 +1093,13 @@ function openRun(){
 function closeRun(){clearInterval(tick);if(RUN&&!RUN.done){clockOff();save()}RUN=null;$('run').hidden=true;document.body.style.overflow='';wake(false);renderList()}
 $('gob').addEventListener('click',openRun);
 $('rx').addEventListener('click',closeRun);
-$('rre').addEventListener('click',()=>{if(!RUN)return;RUN.done=false;RUN.i=0;RUN.acc=0;RUN.since=Date.now();tick&&clearInterval(tick);tick=setInterval(upd,250);startStep()});
+$('rre').addEventListener('click',()=>{if(!RUN)return;RUN.done=false;RUN.i=0;RUN.acc=0;RUN.ex=0;RUN.rs=0;RUN.since=Date.now();RUN.mk=RUN.since;tick&&clearInterval(tick);tick=setInterval(upd,250);startStep()});
 $('rmain').addEventListener('click',()=>{if(!RUN)return;if(RUN.done){closeRun();return}const s=RUN.S[RUN.i];
  if(!s.sec){next();return}
  if(RUN.paused){RUN.paused=false;RUN.end=Date.now()+RUN.left*1000;clockOn()}else{RUN.paused=true;RUN.left=(RUN.end-Date.now())/1000;clockOff()}
  save();paint()});
 $('rskip').addEventListener('click',()=>{if(RUN&&!RUN.done)next()});
-$('rback').addEventListener('click',()=>{if(RUN&&!RUN.done&&RUN.i>0){RUN.i--;startStep()}});
+$('rback').addEventListener('click',()=>{if(RUN&&!RUN.done&&RUN.i>0){accrue();RUN.i--;startStep()}});
 $('rplus').addEventListener('click',()=>{if(!RUN||RUN.done)return;const s=RUN.S[RUN.i];if(!s.sec)return;if(RUN.paused)RUN.left+=15;else RUN.end+=15000;s.sec+=15;save();upd()});
 const sndBtn=()=>{$('rsnd').textContent='Sonido: '+(snd?'sí':'no');$('rsnd').setAttribute('aria-pressed',snd)};sndBtn();
 $('rsnd').addEventListener('click',()=>{snd=!snd;store.set('snd',snd);sndBtn();if(snd)beep(880,.1)});
