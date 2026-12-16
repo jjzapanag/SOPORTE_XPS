@@ -317,6 +317,15 @@ form button{min-height:44px;align-self:end;padding:0 18px;border-radius:10px;bor
 #run.k-work .rex{background:rgba(0,0,0,.22)}
 .rlab{position:absolute;left:0;right:0;top:69%;text-align:center;font-size:15px;font-weight:600;opacity:.95}
 #run.k-rest .ra{stroke:#a9f1fa}
+.rmid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;width:100%}
+.mini{background:rgba(0,0,0,.2);border:2px solid rgba(255,255,255,.25);border-radius:12px;padding:5px 4px;color:#fff;text-align:center;min-height:44px}
+.mini[aria-pressed=true]{border-color:#fff}
+.mini .msvg{max-height:none}
+.mini .ml,.mini .mll{display:none}
+.mini span{display:block;font-size:13px;line-height:1.15;margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.mini b{display:block;font-size:12px;opacity:.8;font-weight:600}
+.mini.off{visibility:hidden}
+#run .ring{width:min(44vw,24vh,220px)}
 #run .msvg{width:100%;max-height:22vh}
 svg[hidden]{display:none!important}
 #run .rbody{overflow:hidden;justify-content:space-evenly;gap:2px}
@@ -364,7 +373,11 @@ svg[hidden]{display:none!important}
   <div id="rkind"></div>
   <h2 id="rname"></h2>
   <div id="rinfo"></div>
-  <div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="rb" cx="100" cy="100" r="88"/><circle id="rarc" class="ra" cx="100" cy="100" r="88" stroke-dasharray="552.9" stroke-dashoffset="0"/></svg><output id="rtime" aria-live="off">0:00</output><span id="rlab" class="rlab"></span></div>
+  <div class="rmid">
+   <button type="button" class="mini" id="mA" aria-label="Ver máquina en grande"><svg class="msvg" viewBox="0 0 320 200" aria-hidden="true"></svg><span></span></button>
+<div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="rb" cx="100" cy="100" r="88"/><circle id="rarc" class="ra" cx="100" cy="100" r="88" stroke-dasharray="552.9" stroke-dashoffset="0"/></svg><output id="rtime" aria-live="off">0:00</output><span id="rlab" class="rlab"></span></div>
+   <button type="button" class="mini" id="mB" aria-label="Ver alternativa en grande"><svg class="msvg" viewBox="0 0 320 200" aria-hidden="true"></svg><span></span></button>
+  </div>
   <div class="stage rst"><svg id="rfig" viewBox="0 0 480 180" aria-hidden="true"></svg><svg id="rmach" class="msvg" viewBox="0 0 320 200" role="img" aria-label="Máquina siguiente" hidden></svg></div>
   <div id="rnext"></div>
  </div>
@@ -1073,7 +1086,7 @@ function clockOn(){if(RUN&&!RUN.since){RUN.since=Date.now();RUN.mk=RUN.since}}
 function clockOff(){if(RUN&&RUN.since){accrue();RUN.acc+=Date.now()-RUN.since;RUN.since=null}}
 function save(){if(RUN)store.set(runKey(),{i:RUN.i,end:RUN.end,start:RUN.start,paused:RUN.paused,left:RUN.left,acc:RUN.acc+(RUN.since?Date.now()-RUN.since:0),ex:RUN.ex,rs:RUN.rs})}
 function startStep(){
- const s=RUN.S[RUN.i];RUN.paused=false;lastB=-1;
+ PEEK=null;const s=RUN.S[RUN.i];RUN.paused=false;lastB=-1;
  if(s.sec){RUN.end=Date.now()+s.sec*1000}else{RUN.start=Date.now()}
  save();paint();
 }
@@ -1089,6 +1102,17 @@ function finish(){
  $('rinfo').textContent='Gym: '+fmtL(RUN.acc/1000)+' en total · '+fmtL(RUN.ex/1000)+' de ejercicio y '+fmtL(RUN.rs/1000)+' de descanso. Ahora toca la piscina: '+POOL[WEEK[sel].p].n+'.';$('rtime').textContent='✓';$('rlab').textContent='Sesión terminada';$('rmach').toggleAttribute('hidden',true);$('rfig').toggleAttribute('hidden',false);$('rarc').style.strokeDashoffset=0;$('rnext').textContent='';$('rstep').textContent='';
  $('rmain').textContent='Cerrar';RUN.done=true;sess();beep(660,.2);renderList();
 }
+const MNAME={prensa45:'Prensa 45°',prensaH:'Prensa horizontal',ext:'Extensión de cuádriceps',curl:'Curl femoral',pecho:'Press de pecho',lateral:'Elevación lateral',jalon:'Polea alta (jalón)',remo:'Polea baja (remo)',triceps:'Torre de poleas',crunch:'Máquina abdominal',hiper:'Banco 45°',abd:'Abductores',add:'Aductores',banca:'Banco + barra',b30:'Banco a 30° + mancuernas',b85:'Banco vertical + mancuernas',bflat1:'Banco plano + mancuerna',rack:'Mancuernas',cinta:'Caminadora',eliptica:'Elíptica',bici:'Bicicleta'};
+const ALTM={prensa45:'prensaH',prensaH:'prensa45',ext:'prensaH',lateral:'b85',banca:'pecho',hombroMan:'lateral',goblet:'prensa45',remoMan:'remo',rdl:'hiper',cinta:'eliptica',eliptica:'bici'};
+let PEEK=null;
+function minis(s,showBig){
+ const a=MK[s.id],b=ALTM[s.id],mA=$('mA'),mB=$('mB');
+ mA.querySelector('svg').innerHTML=MACH[a]();mA.querySelector('span').innerHTML='<b>Máquina</b>'+MNAME[a];mA.dataset.k=a;
+ mA.classList.toggle('off',!!showBig&&!PEEK);
+ if(b){const k=MK[b]||b;mB.querySelector('svg').innerHTML=MACH[k]();mB.querySelector('span').innerHTML='<b>Alternativa</b>'+MNAME[k];mB.dataset.k=k;mB.classList.remove('off')}else{mB.classList.add('off');mB.dataset.k=''}
+ mA.setAttribute('aria-pressed',PEEK===a);mB.setAttribute('aria-pressed',!!b&&PEEK===mB.dataset.k);
+}
+['mA','mB'].forEach(id=>$(id).addEventListener('click',()=>{const k=$(id).dataset.k;if(!k||!RUN||RUN.done)return;PEEK=PEEK===k?null:k;paint()}));
 function paint(){
  const S=RUN.S,s=S[RUN.i],ex=EX[s.id],nx=S.slice(RUN.i+1).find(x=>x.t!=='rest');
  $('run').className='k-'+s.t;
@@ -1100,9 +1124,10 @@ function paint(){
  $('rmain').textContent=s.t==='set'?'Serie hecha':(RUN.paused?'Seguir':'Pausa');
  $('rplus').disabled=!s.sec;
  $('rlab').textContent={set:'Tiempo de tu serie',work:'Tiempo de ejercicio',cardio:'Tiempo de cardio',rest:'Tiempo de descanso'}[s.t];
- const showM=s.t==='rest'&&s.info.startsWith('Ve');
+ const auto=s.t==='rest'&&s.info.startsWith('Ve'),showM=auto||!!PEEK;
  $('rmach').toggleAttribute('hidden',!showM);$('rfig').toggleAttribute('hidden',showM);
- if(showM)$('rmach').innerHTML=machSvg(s.id);
+ if(showM)$('rmach').innerHTML=PEEK?MACH[PEEK]():machSvg(s.id);
+ minis(s,auto);
  if(RM)frame(ex,1,$('rfig'));
  upd();
 }
