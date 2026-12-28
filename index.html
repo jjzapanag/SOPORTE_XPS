@@ -68,6 +68,13 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .stage .ac{stroke:var(--eqc);stroke-width:5;stroke-linecap:round;fill:none}
 .stage .dt{fill:var(--acc)}
 .stage{--skin:#e3ad89;--skinf:#bf8a68;--skl:#9c6446;--short:#22343c;--shortf:#16232a;--hair:#2b211c;--hl:#ff5a1f;--eqc:light-dark(#3a464d,#b8c3c9)}
+.stage{--shirt:#e3e8eb;--shirtf:#bcc6cb;--shl:#7b8990}
+.stage .tso{fill:var(--skin);stroke:var(--skl);stroke-width:1.2;stroke-linejoin:round}
+.stage .shirt,.stage .sl{fill:var(--shirt)}.stage .slf{fill:var(--shirtf)}
+.stage .olsh{fill:var(--shirt);stroke:var(--shl);stroke-width:2.2}
+.stage .sl,.stage .slf{stroke:var(--shl);stroke-width:1}
+.stage .sp{stroke:#7b8990;stroke-width:1.6;stroke-dasharray:2 2.5}.stage .vt{fill:#7b8990;stroke:none}
+.stage .cb2{stroke:var(--eqc);stroke-width:1.8}
 .stage .sk{fill:var(--skin)}
 .stage .skf{fill:var(--skinf)}
 .stage .ol{fill:var(--skin);stroke:var(--skl);stroke-width:2.2;stroke-linejoin:round}
@@ -397,7 +404,7 @@ const $=i=>document.getElementById(i);
 const store={get(k,d){try{const v=localStorage.getItem('p140_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('p140_'+k,JSON.stringify(v))}catch(e){}}};
 
 /* Escenarios estáticos reutilizables */
-const SEAT='<path class="m" d="M86 122h44"/><path class="m" d="M90 122V70"/><path class="t" d="M108 124v42M94 166h28"/>';
+const SEAT='<path class="m" d="M80 130h50"/><path class="m" d="M84 130V72"/><path class="t" d="M108 134v32M94 166h28"/>';
 const FSEAT='<path class="m" d="M98 114h44"/><path class="t" d="M120 116v50M104 166h32"/>';
 
 /* Ejercicios: A = posición inicial, B = cambios en la posición final */
@@ -405,7 +412,7 @@ const EX={
  prensa45:{n:'Prensa de piernas 45°',m:'Prensa inclinada Hammer Strength (discos)',pg:1,mus:'Cuádriceps, glúteos, isquios',
   A:{h:[44,82],s:[54,92],p:[82,122],e:[64,110],w:[78,118],k:[98,92],a:[126,104],f:[132,94]},
   B:{k:[111,103],a:[140,84],f:[146,74]},
-  st:'<path class="m" d="M40 74L80 128"/><path class="m" d="M80 128l22 6"/><path class="t" d="M70 132L62 166M100 136l8 30M112 160L214 58"/>',
+  st:'<path class="m" d="M38 92L78 136"/><path class="m" d="M78 136l26 4"/><path class="t" d="M70 140L62 166M100 142l8 24M112 160L214 58"/>',
   mv:[[[127,88,141,110],[141,68,155,90]]],
   cue:['Empuja con talones','Baja lento 3 s'],
   steps:['Espalda y cadera pegadas al respaldo; pies al ancho de hombros en la mitad de la plataforma.','Quita los seguros y empuja con toda la planta, sin bloquear las rodillas arriba.','Baja controlado hasta que las rodillas formen unos 90°. No despegues la cadera del asiento.'],
@@ -413,7 +420,7 @@ const EX={
  prensaH:{n:'Prensa horizontal',m:'Prensa sentada Technogym (gris)',pg:15,mus:'Cuádriceps, glúteos',
   A:{h:[58,76],s:[66,88],p:[90,120],e:[76,108],w:[88,118],k:[110,92],a:[136,108],f:[140,96]},
   B:{k:[124,118],a:[156,116],f:[160,104]},
-  st:'<path class="m" d="M52 80L84 126"/><path class="m" d="M82 126h26"/><path class="t" d="M96 128v38M182 80v86"/>',
+  st:'<path class="m" d="M50 84L82 129"/><path class="m" d="M80 130h30"/><path class="t" d="M96 132v34M182 80v86"/>',
   mv:[[[143,88,143,122],[163,88,163,122]]],stack:1,
   cue:['Empuja','Regresa lento'],
   steps:['Ajusta el respaldo para que las rodillas arranquen a unos 90°.','Empuja con talones hasta casi estirar las piernas.','Regresa lento sin que las pesas choquen.'],
@@ -442,7 +449,7 @@ const EX={
  lateral:{n:'Elevación lateral',m:'Cybex Prestige Lateral Raise',pg:13,mus:'Hombro (deltoide lateral)',front:1,
   A:{h:[120,44],sL:[104,62],sR:[136,62],eL:[100,86],wL:[98,108],eR:[140,86],wR:[142,108],pL:[110,112],pR:[130,112],kL:[106,132],aL:[104,162],kR:[134,132],aR:[136,162]},
   B:{eL:[80,62],wL:[58,64],eR:[160,62],wR:[182,64]},
-  st:FSEAT,dot:['eL','eR'],stack:1,
+  st:SEAT,dot:['eL','eR'],stack:1,
   cue:['Sube los codos','Baja en 3 s'],
   steps:['Siéntate con los hombros alineados con el eje de giro; codos contra las almohadillas.','Sube los codos hasta la altura de los hombros, sin encogerlos.','Baja lento. Pesos ligeros: el hombro se lesiona fácil.'],
   tip:'Mejor muchas repeticiones limpias que peso alto.',alt:'Elevaciones laterales con mancuernas ligeras sentado'},
@@ -456,14 +463,14 @@ const EX={
  remo:{n:'Remo sentado',m:'Polea baja Cybex o remo Hammer Strength',pg:6,mus:'Espalda media, dorsales, bíceps',
   A:{h:[100,68],s:[96,82],p:[86,120],k:[116,108],a:[142,122],f:[148,112],e:[116,86],w:[138,88]},
   B:{h:[86,66],s:[88,80],e:[68,94],w:[90,90]},
-  st:'<path class="m" d="M68 124h40"/><path class="m" d="M150 102v22"/><path class="t" d="M88 126v40M176 92v74"/>',mv:[[[176,96,138,88],[176,96,90,90]]],dot:['w'],
+  st:'<path class="m" d="M64 132h46"/><path class="m" d="M154 98v28"/><path class="t" d="M88 134v32M176 92v74"/>',mv:[[[176,96,138,88],[176,96,90,90]]],dot:['w'],
   cue:['Codos atrás','Estira adelante'],
   steps:['Pecho alto, rodillas ligeramente flexionadas, pies en el apoyo.','Jala llevando los codos pegados al cuerpo hacia atrás y junta las escápulas.','Estira los brazos lento sin redondear la espalda.'],
   tip:'Piensa en "meter los codos en los bolsillos de atrás".',alt:'Remo iso-lateral Hammer Strength con pecho apoyado'},
  biceps:{n:'Curl de bíceps sentado',m:'Mancuernas + banco con respaldo',pg:16,mus:'Bíceps',
   A:{h:[100,62],s:[100,78],p:[100,118],k:[134,118],a:[134,150],f:[146,151],e:[100,100],w:[102,122]},
   B:{w:[116,84]},
-  st:'<path class="m" d="M84 122h44"/><path class="m" d="M90 122V70"/><path class="t" d="M106 124v42M92 166h28"/>',dot:['w'],
+  st:SEAT,dot:['w'],
   cue:['Sube','Baja en 3 s'],
   steps:['Espalda apoyada, mancuernas a los lados con palmas al frente.','Sube doblando solo el codo; los codos no se mueven.','Baja completamente y despacio.'],
   tip:'Sentado evitas balancearte y proteges la zona lumbar.',alt:'Curl en polea baja'},
@@ -491,14 +498,14 @@ const EX={
  abd:{n:'Abductores (abrir piernas)',m:'Cybex VR1 Hip Abduction',pg:12,mus:'Glúteo medio',front:1,
   A:{h:[120,44],sL:[104,62],sR:[136,62],eL:[100,86],wL:[102,108],eR:[140,86],wR:[138,108],pL:[112,112],pR:[128,112],kL:[112,130],aL:[110,160],kR:[128,130],aR:[130,160]},
   B:{kL:[92,128],aL:[84,156],kR:[148,128],aR:[156,156]},
-  st:FSEAT,dot:['kL','kR'],stack:1,
+  st:SEAT,dot:['kL','kR'],stack:1,
   cue:['Abre','Cierra lento'],
   steps:['Almohadillas por fuera de las rodillas, espalda pegada.','Abre las piernas lo más que puedas sin despegar la cadera.','Cierra lento sin que choque el peso.'],
   tip:'Fortalece la cadera y protege las rodillas al caminar.',alt:'Banda elástica en las rodillas'},
  add:{n:'Aductores (cerrar piernas)',m:'Cybex VR1 Hip Adduction',pg:12,mus:'Aductores',front:1,
   A:{h:[120,44],sL:[104,62],sR:[136,62],eL:[100,86],wL:[102,108],eR:[140,86],wR:[138,108],pL:[112,112],pR:[128,112],kL:[92,128],aL:[84,156],kR:[148,128],aR:[156,156]},
   B:{kL:[112,130],aL:[110,160],kR:[128,130],aR:[130,160]},
-  st:FSEAT,dot:['kL','kR'],stack:1,
+  st:SEAT,dot:['kL','kR'],stack:1,
   cue:['Cierra','Abre lento'],
   steps:['Almohadillas por dentro de las rodillas; empieza con una apertura cómoda.','Junta las piernas apretando la parte interna del muslo.','Abre despacio.'],
   tip:'No abras más de lo que tu flexibilidad permite.',alt:'Pelota entre rodillas en colchoneta'},
@@ -512,7 +519,7 @@ const EX={
  inclMan:{n:'Press inclinado con mancuernas',m:'Banco ajustable a 30° + mancuernas',pg:16,mus:'Pecho alto, hombros',
   A:{h:[72,82],s:[80,94],p:[104,124],k:[136,122],a:[138,156],f:[150,160],e:[72,116],w:[86,100]},
   B:{e:[88,74],w:[94,52]},
-  st:'<path class="m" d="M64 78L102 128"/><path class="m" d="M100 128h30"/><path class="t" d="M90 130v36M120 130v36"/>',dot:['w'],
+  st:'<path class="m" d="M46 94L104 128"/><path class="m" d="M100 130h32"/><path class="t" d="M90 132v34M122 132v34"/>',dot:['w'],
   cue:['Empuja arriba','Baja lento'],
   steps:['Respaldo a 30°. Siéntate con las mancuernas sobre los muslos y súbelas con ayuda de las rodillas al recostarte.','Mancuernas a los lados del pecho, palmas al frente.','Empuja hacia arriba hasta casi juntarlas y baja en 2–3 s.'],
   tip:'Para terminar, baja las mancuernas a los muslos antes de sentarte; no las sueltes al costado.',alt:'Press de pecho Hammer Strength inclinado'},
@@ -561,7 +568,7 @@ const EX={
  bici:{n:'Bicicleta estática',m:'Cybex (bici vertical)',pg:9,mus:'Cardio y piernas',cardio:1,
   A:{h:[122,46],s:[116,60],p:[104,100],e:[132,76],w:[146,80],k:[132,92],a:[128,124],f:[138,126],k2:[124,118],a2:[120,150],f2:[130,152]},
   B:{k:[124,118],a:[120,150],f:[130,152],k2:[132,92],a2:[128,124],f2:[138,126]},
-  st:'<path class="m" d="M92 100h22"/><path class="t" d="M104 102L118 150L150 84M84 166h60M118 150v16"/><path class="m" d="M146 80h10"/>',
+  st:'<path class="m" d="M92 100h22"/><path class="t" d="M104 104L124 138L150 84M84 166h60M124 138v28"/><path class="m" d="M144 80h12"/>',
   cue:['Pedalea','Cadencia 70–90'],
   steps:['Sillín a la altura de la cadera: con el pedal abajo la rodilla queda casi estirada.','Cadencia de 70 a 90 vueltas por minuto.','En intervalos, sube la resistencia en los tramos fuertes.'],
   tip:'Ideal para calentar y para intervalos sin impacto.',alt:'Bicicleta reclinada'}
@@ -634,7 +641,7 @@ function limb(a,b,r1,r2,bf,bb,sd,u0=0,u1=1,pk=.45){
 }
 const sideN=(a,b,fc)=>nz([(b[1]-a[1])*fc,-(b[0]-a[0])*fc]);
 const prof=(tb,t)=>{for(let i=1;i<tb.length;i++)if(t<=tb[i][0]){const [t0,v0]=tb[i-1],[t1,v1]=tb[i],x=(t-t0)/(t1-t0);return v0+(v1-v0)*(1-Math.cos(Math.PI*x))/2}return tb[tb.length-1][1]};
-const FT=[[-.1,5],[.05,11],[.25,13.5],[.45,12.5],[.68,15.5],[.86,13],[1.08,5]],BT=[[-.1,8],[.04,14.5],[.18,13],[.33,9],[.55,10.5],[.78,13.5],[.95,11],[1.08,5]];
+const FT=[[-.1,5],[.05,11.5],[.25,14],[.45,14],[.68,13],[.86,12],[1.08,5]],BT=[[-.1,8],[.04,13],[.18,12],[.33,10],[.55,10.5],[.78,11.5],[.95,10.5],[1.08,5]];
 function leg(o,K,fc,far,hl){
  const [p,k,a,f]=K.map(x=>o[x]),C=far?'skf':'sk',sd=sideN(p,k,fc),sd2=sideN(k,a,fc),H=far?'hlf':'hl';
  const th=limb(p,k,10.5,6.5,3.5,3,sd),sh=limb(k,a,6.3,3.8,.8,3.6,sd2,0,1,.3);
@@ -693,12 +700,12 @@ const DEFW={s:17,e:21,w:19,p:10,k:12,a:12,f:13};
 const WZ={banca:{w:30,e:30},inclMan:{w:22,e:28},hombroMan:{e:28,w:24},pecho:{w:22,e:26},jalon:{w:32,e:30},remo:{w:8,e:20},triceps:{w:6,e:17},crunch:{w:16,e:22},goblet:{w:5,e:16,k:17,a:16,f:18},rdl:{w:13,e:19},hiper:{w:6,e:14},prensa45:{k:14,a:14,f:15},prensaH:{k:14,a:14,f:15},biceps:{w:19,e:19}};
 const FD={h:100,s:100,e:101,w:103,p:100,k:134,a:134};
 const BAR={banca:26,jalon:10};
-const WT=[[-.1,11],[.05,15.5],[.35,13.5],[.6,16],[.8,18.5],[.97,19],[1.08,9]];
-const LIMB={thigh:[10.5,6.5,3.5,3,.45],shin:[6.3,3.8,.8,3.6,.3],foot:[4.4,3.2,.6,.4,.5],up:[7.4,4.8,2.5,3,.55],fore:[5.2,3.3,1.8,1,.3]};
+const WT=[[-.1,11],[.05,15],[.35,14.5],[.6,15],[.8,15.5],[.97,15.5],[1.08,8.5]];
+const LIMB={thigh:[10.5,7.2,.8,.8,.45],shin:[6.4,4.4,.2,1.1,.3],foot:[4.4,3.2,.6,.4,.5],up:[6.4,5,.4,.5,.5],fore:[5,3.9,.3,.2,.3]};
 const PS=j=>[j[0]+j[2]*.2,j[1]-j[2]*.1];
 const PF=j=>[360-j[2]+(j[0]-110)*.16,j[1]-(j[0]-110)*.07];
 const perp=(a,b)=>{const d=nz(vs(b,a));return[-d[1],d[0]]};
-function pose3(ex,t){
+function pose3Old(ex,t){
  const o=pose(ex,t),J={};
  if(ex.front){
   for(const k in o){if(k==='m1'||k==='m2')continue;J[k]=k==='h'?[FD.h,o.h[1],0]:[FD[k[0]],o[k][1],o[k][0]-120]}
@@ -709,6 +716,96 @@ function pose3(ex,t){
  }
  return J;
 }
+/* ===== Esqueleto con huesos de largo fijo + cinemática inversa ===== */
+const BONE={torso:40,neck:16,hip:9,sh:15,thigh:36,shin:36,foot:13,up:25,fore:22};
+/* Fotogramas clave: P = cadera (centro), th = inclinación del tronco en grados (0 vertical, + hacia adelante),
+   aR/aL = tobillos [x,y,z], hR/hL = manos, kp/ep = hacia dónde apuntan rodillas/codos, hd = cabeza, fa = ajuste del pie */
+const KF={
+ prensa45:{K:[{P:[82,122],th:-45,aR:[121,101,13],hR:[86,124,22],kp:[.7,-.7,.15],ep:[-.5,1,.6]},{P:[82,122],th:-45,aR:[139,86,13],hR:[86,124,22],kp:[.7,-.7,.15],ep:[-.5,1,.6]}]},
+ prensaH:{K:[{P:[90,118],th:-35,aR:[126,103,12],hR:[88,124,22],kp:[.6,-.8,.15],ep:[-.5,1,.6]},{P:[90,118],th:-35,aR:[157,108,12],hR:[88,124,22],kp:[.6,-.8,.15],ep:[-.5,1,.6]}]},
+ ext:{K:[{P:[100,122],th:0,aR:[136,159,11],hR:[108,126,24],kp:[1,-.2,0],ep:[-.3,1,.5]},{P:[100,122],th:0,aR:[161,149,11],hR:[108,126,24],kp:[1,-.2,0],ep:[-.3,1,.5]},{P:[100,122],th:0,aR:[171,121,11],hR:[108,126,24],kp:[1,-.2,0],ep:[-.3,1,.5]}]},
+ curl:{K:[{P:[100,122],th:0,aR:[171,121,11],hR:[110,126,24],kp:[1,-.2,0],ep:[-.3,1,.5]},{P:[100,122],th:0,aR:[161,149,11],hR:[110,126,24],kp:[1,-.2,0],ep:[-.3,1,.5]},{P:[100,122],th:0,aR:[125,158,11],hR:[110,126,24],kp:[1,-.2,0],ep:[-.3,1,.5]}]},
+ pecho:{K:[{P:[100,122],th:0,aR:[136,159,12],hR:[112,88,24],kp:[1,-.2,0],ep:[-1,.2,.8]},{P:[100,122],th:0,aR:[136,159,12],hR:[146,84,22],kp:[1,-.2,0],ep:[-1,.2,.8]}]},
+ lateral:{K:[{P:[100,122],th:0,aR:[136,159,12],hR:[120,108,22],kp:[1,-.2,0],ep:[0,1,.3]},{P:[100,122],th:0,aR:[136,159,12],hR:[120,98,36],kp:[1,-.2,0],ep:[0,.7,.8]},{P:[100,122],th:0,aR:[136,159,12],hR:[120,82,43],kp:[1,-.2,0],ep:[0,.15,1]}]},
+ jalon:{K:[{P:[100,122],th:0,aR:[136,159,12],hR:[103,38,32],kp:[1,-.2,0],ep:[-.2,1,.9]},{P:[100,122],th:-5,aR:[136,159,12],hR:[106,60,32],kp:[1,-.2,0],ep:[-.3,1,.8]},{P:[100,122],th:-10,aR:[136,159,12],hR:[108,86,28],kp:[1,-.2,0],ep:[-.5,1,.7]}]},
+ remo:{K:[{P:[86,122],th:15,aR:[142,113,10],hR:[134,92,9],kp:[.2,-1,0],ep:[-1,.3,.4]},{P:[86,122],th:-10,aR:[142,113,10],hR:[98,100,11],kp:[.2,-1,0],ep:[-1,.3,.4]}]},
+ biceps:{K:[{P:[100,122],th:0,aR:[136,159,12],hR:[104,128,20],kp:[1,-.2,0],ep:[-.2,1,.1]},{P:[100,122],th:0,aR:[136,159,12],hR:[123,114,20],kp:[1,-.2,0],ep:[-.2,1,.1]},{P:[100,122],th:0,aR:[136,159,12],hR:[113,88,20],kp:[1,-.2,0],ep:[-.2,1,.1]}]},
+ triceps:{K:[{P:[108,92],th:8,aR:[112,161,11],aL:[104,161,-11],hR:[134,64,7],kp:[1,0,.1],ep:[-1,.4,.3]},{P:[108,92],th:8,aR:[112,161,11],aL:[104,161,-11],hR:[135,88,7],kp:[1,0,.1],ep:[-1,.4,.3]},{P:[108,92],th:8,aR:[112,161,11],aL:[104,161,-11],hR:[119,97,7],kp:[1,0,.1],ep:[-1,.4,.3]}]},
+ crunch:{K:[{P:[100,122],th:-4,aR:[136,159,12],hR:[110,76,16],kp:[1,-.2,0],ep:[.3,1,.5]},{P:[100,122],th:30,hd:12,aR:[136,159,12],hR:[133,84,16],kp:[1,-.2,0],ep:[.3,1,.5]}]},
+ hiper:{K:[{P:[108,106],th:130,aR:[57,153,9],hR:[132,139,6],kp:[1,1,0],ep:[0,0,1]},{P:[108,106],th:90,aR:[57,153,9],hR:[146,115,6],kp:[1,1,0],ep:[0,0,1]},{P:[108,106],th:47,aR:[57,153,9],hR:[144,86,6],kp:[1,1,0],ep:[0,0,1]}]},
+ abd:{K:[{P:[100,122],th:-8,aR:[132,158,10],hR:[106,126,24],kp:[1,-.3,.05],ep:[-.3,1,.5]},{P:[100,122],th:-8,aR:[130,156,30],hR:[106,126,24],kp:[.6,-.3,1],ep:[-.3,1,.5]}]},
+ add:{K:[{P:[100,122],th:-8,aR:[130,156,30],hR:[106,126,24],kp:[.6,-.3,1],ep:[-.3,1,.5]},{P:[100,122],th:-8,aR:[132,158,10],hR:[106,126,24],kp:[1,-.3,.05],ep:[-.3,1,.5]}]},
+ banca:{K:[{P:[124,116],th:-90,aR:[164,161,18],hR:[90,100,30],kp:[1,-1,0],ep:[0,1,1]},{P:[124,116],th:-90,aR:[164,161,18],hR:[88,72,28],kp:[1,-1,0],ep:[0,1,1]}]},
+ inclMan:{K:[{P:[106,115],th:-60,aR:[146,161,16],hR:[84,92,28],kp:[1,-.5,0],ep:[-.5,.9,1]},{P:[106,115],th:-60,aR:[146,161,16],hR:[93,57,18],kp:[1,-.5,0],ep:[-.5,.9,1]}]},
+ hombroMan:{K:[{P:[100,122],th:0,aR:[136,159,12],hR:[102,60,40],kp:[1,-.2,0],ep:[0,1,1]},{P:[100,122],th:0,aR:[136,159,12],hR:[102,36,24],kp:[1,-.2,0],ep:[0,1,1]}]},
+ goblet:{K:[{P:[110,92],th:6,aR:[114,161,17],hR:[124,66,5],kp:[1,0,.4],ep:[0,1,.5]},{P:[96,110],th:22,aR:[114,161,17],hR:[121,86,5],kp:[1,0,.4],ep:[0,1,.5]},{P:[86,124],th:38,aR:[114,161,17],hR:[120,106,5],kp:[1,0,.4],ep:[0,1,.5]}]},
+ remoMan:{fc:-1,K:[{P:[132,92],th:-100,aR:[146,161,14],aL:[146,117,-10],hR:[94,142,20],hL:[92,118,-16],kpR:[-1,0,0],kpL:[-1,1,0],epR:[1,-1,.3],epL:[-.2,0,-1]},{P:[132,92],th:-100,aR:[146,161,14],aL:[146,117,-10],hR:[104,128,19],hL:[92,118,-16],kpR:[-1,0,0],kpL:[-1,1,0],epR:[1,-1,.3],epL:[-.2,0,-1]},{P:[132,92],th:-100,aR:[146,161,14],aL:[146,117,-10],hR:[112,108,19],hL:[92,118,-16],kpR:[-1,0,0],kpL:[-1,1,0],epR:[1,-1,.3],epL:[-.2,0,-1]}]},
+ rdl:{K:[{P:[108,92],th:4,aR:[112,161,11],hR:[112,97,14],kp:[1,0,0],ep:[-1,0,.2]},{P:[101,94],th:38,aR:[112,161,11],hR:[127,107,14],kp:[1,0,0],ep:[-1,0,.2]},{P:[94,96],th:72,aR:[112,161,11],hR:[133,128,14],kp:[1,0,0],ep:[-1,0,.2]}]},
+ cinta:{loop:1,K:[
+  {P:[112,90],th:4,aR:[130,152,10],aL:[94,155,-10],hR:[108,92,20],hL:[128,88,-20],kp:[1,0,0],ep:[-1,.4,.2]},
+  {P:[112,88],th:4,aR:[112,153,10],aL:[114,144,-10],hR:[116,92,20],hL:[116,92,-20],kp:[1,0,0],ep:[-1,.4,.2]},
+  {P:[112,90],th:4,aR:[94,155,10],aL:[130,152,-10],hR:[128,88,20],hL:[108,92,-20],kp:[1,0,0],ep:[-1,.4,.2]},
+  {P:[112,88],th:4,aR:[114,144,10],aL:[112,153,-10],hR:[116,92,20],hL:[116,92,-20],kp:[1,0,0],ep:[-1,.4,.2]}]},
+ eliptica:{loop:1,K:[
+  {P:[110,88],th:6,aR:[133,141,10],aL:[97,141,-10],hR:[128,80,20],hL:[140,70,-20],kp:[1,0,0],ep:[-1,.5,.3]},
+  {P:[110,89],th:6,aR:[115,146,10],aL:[115,136,-10],hR:[134,75,20],hL:[134,75,-20],kp:[1,0,0],ep:[-1,.5,.3]},
+  {P:[110,88],th:6,aR:[97,141,10],aL:[133,141,-10],hR:[140,70,20],hL:[128,80,-20],kp:[1,0,0],ep:[-1,.5,.3]},
+  {P:[110,89],th:6,aR:[115,136,10],aL:[115,146,-10],hR:[134,75,20],hL:[134,75,-20],kp:[1,0,0],ep:[-1,.5,.3]}]},
+ bici:{loop:1,K:[
+  {P:[103,92],th:22,aR:[136,134,10],aL:[112,134,-10],hR:[148,80,16],kp:[1,-.2,0],ep:[-.6,1,.3]},
+  {P:[103,92],th:22,aR:[124,146,10],aL:[124,122,-10],hR:[148,80,16],kp:[1,-.2,0],ep:[-.6,1,.3]},
+  {P:[103,92],th:22,aR:[112,134,10],aL:[136,134,-10],hR:[148,80,16],kp:[1,-.2,0],ep:[-.6,1,.3]},
+  {P:[103,92],th:22,aR:[124,122,10],aL:[124,146,-10],hR:[148,80,16],kp:[1,-.2,0],ep:[-.6,1,.3]}]}
+};
+const v3={a:(p,q)=>[p[0]+q[0],p[1]+q[1],p[2]+q[2]],s:(p,q)=>[p[0]-q[0],p[1]-q[1],p[2]-q[2]],m:(p,k)=>[p[0]*k,p[1]*k,p[2]*k],d:(p,q)=>p[0]*q[0]+p[1]*q[1]+p[2]*q[2],l:p=>Math.hypot(p[0],p[1],p[2]),n:p=>{const L=Math.hypot(p[0],p[1],p[2])||1;return[p[0]/L,p[1]/L,p[2]/L]}};
+function ik(R,Tg,a,b,pole){
+ let d=v3.s(Tg,R);const L0=v3.l(d),dir=v3.n(d),L=Math.min(Math.max(L0,Math.abs(a-b)+.5),a+b-.05);
+ let q=v3.s(pole,v3.m(dir,v3.d(pole,dir)));if(v3.l(q)<1e-4)q=[0,-1,0];q=v3.n(q);
+ const ca=(a*a+L*L-b*b)/(2*a*L),sa=Math.sqrt(Math.max(0,1-ca*ca));
+ const mid=v3.a(R,v3.a(v3.m(dir,a*ca),v3.m(q,a*sa))),end=v3.a(R,v3.m(dir,L));
+ return{mid,end,err:L0-(a+b),near:Math.abs(a-b)+.5-L0};
+}
+function kfAt(id,t){
+ const D=KF[id],K=D.K,n=K.length;let A,B,f;
+ if(D.loop){const x=((t%1)+1)%1*n,i=Math.floor(x);A=K[i];B=K[(i+1)%n];f=x-i;f=f*f*(3-2*f)}
+ else{if(n===1)return K[0];const x=Math.min(.9999,Math.max(0,t))*(n-1),i=Math.floor(x);A=K[i];B=K[i+1];f=x-i}
+ const o={};
+ for(const k in A){const a=A[k],b=B[k]!==undefined?B[k]:a;o[k]=Array.isArray(a)?a.map((v,j)=>v+(b[j]-v)*f):a+(b-a)*f}
+ return o;
+}
+function skel(id,t){
+ const D=KF[id],fc=D.fc||1,k=kfAt(id,t),th=k.th*Math.PI/180,hd=(k.th+(k.hd||0))*Math.PI/180;
+ const P=[k.P[0],k.P[1],0],U=[Math.sin(th),-Math.cos(th),0],Uh=[Math.sin(hd),-Math.cos(hd),0],Z=[0,0,1];
+ const S=v3.a(P,v3.m(U,BONE.torso)),J={_U:U,_fc:fc},errs=[];
+ J.h=v3.a(S,v3.m(Uh,BONE.neck));
+ const mir=(p,s)=>p?[p[0],p[1],p[2]*s]:p;
+ ['R','L'].forEach(X=>{
+  const sg=X==='R'?1:-1;
+  J['p'+X]=v3.a(P,v3.m(Z,BONE.hip*sg));J['s'+X]=v3.a(S,v3.m(Z,BONE.sh*sg));
+  const at=k['a'+X]||mir(k.aR,-1),ht=k['h'+X]||mir(k.hR,-1);
+  const kp=k['kp'+X]||mir(k.kp,sg),ep=k['ep'+X]||mir(k.ep,sg);
+  const lg=ik(J['p'+X],at,BONE.thigh,BONE.shin,kp);J['k'+X]=lg.mid;J['a'+X]=lg.end;
+  const ar=ik(J['s'+X],ht,BONE.up,BONE.fore,ep);J['e'+X]=ar.mid;J['w'+X]=ar.end;
+  errs.push(['pierna '+X,lg],['brazo '+X,ar]);
+  const sd=v3.n(v3.s(lg.end,lg.mid)),fa=(k.fa||0)*Math.PI/180;
+  let fd=[fc*sd[1],-fc*sd[0]];fd=[fd[0]*Math.cos(fa)-fd[1]*Math.sin(fa),fd[0]*Math.sin(fa)+fd[1]*Math.cos(fa)];
+  J['f'+X]=[lg.end[0]+fd[0]*BONE.foot,lg.end[1]+fd[1]*BONE.foot,lg.end[2]];
+ });
+ J._errs=errs;return J;
+}
+
+function pose3(ex,t){return skel(ex.id,t)}
+
+const PROPS={
+ prensa45:J=>{const a=PS(J.aR),r=[.76,-.65],q=[.65,.76],c=[a[0]+r[0]*7,a[1]+r[1]*7];return `<line class="ac" x1="${(c[0]-q[0]*17).toFixed(1)}" y1="${(c[1]-q[1]*17).toFixed(1)}" x2="${(c[0]+q[0]*17).toFixed(1)}" y2="${(c[1]+q[1]*17).toFixed(1)}"/><line class="ac" x1="${(c[0]+r[0]*3).toFixed(1)}" y1="${(c[1]+r[1]*3).toFixed(1)}" x2="${(c[0]+r[0]*3+q[0]*20).toFixed(1)}" y2="${(c[1]+r[1]*3+q[1]*20).toFixed(1)}" style="stroke-width:3"/>`},
+ prensaH:J=>{const a=PS(J.aR),x=(a[0]+9).toFixed(1);return `<line class="ac" x1="${x}" y1="${(a[1]-20).toFixed(1)}" x2="${x}" y2="${(a[1]+16).toFixed(1)}"/>`},
+ jalon:J=>cab([112,14],J),remo:J=>cab([176,100],J),triceps:J=>cab([146,26],J),
+ eliptica:J=>['L','R'].map(X=>{const a=PS(J['a'+X]),w=PS(J['w'+X]);return `<line class="ac" x1="${(a[0]-12).toFixed(1)}" y1="${(a[1]+7).toFixed(1)}" x2="${(a[0]+12).toFixed(1)}" y2="${(a[1]+7).toFixed(1)}"/><line class="ac" style="stroke-width:3" x1="150" y1="124" x2="${w[0].toFixed(1)}" y2="${w[1].toFixed(1)}"/>`}).join(''),
+ bici:J=>`<circle class="ac" cx="124" cy="138" r="9" style="stroke-width:3"/>`+['L','R'].map(X=>{const a=PS(J['a'+X]),p=[a[0],a[1]+5];return `<line class="ac" style="stroke-width:3" x1="124" y1="138" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}"/><line class="ac" x1="${(p[0]-6).toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${(p[0]+6).toFixed(1)}" y2="${p[1].toFixed(1)}"/>`}).join('')
+};
+function cab(o,J){const a=PS(J.wL),b=PS(J.wR),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];return `<line class="cb2" x1="${o[0]}" y1="${o[1]}" x2="${m[0].toFixed(1)}" y2="${m[1].toFixed(1)}"/>`}
+['jalon','remo','triceps','prensa45','prensaH'].forEach(k=>{EX[k].mv=null});
+EX.remoMan.face=-1;
 function hlMap(v,type,hl){
  const h=x=>hl.includes(x);
  if(v==='S'){if(type==='thigh')return{f:h('quad'),k:h('ham'),top:h('gmed')?.35:0,all:h('addu')};if(type==='shin')return{k:h('calf')};if(type==='up')return{f:h('bi'),k:h('tri'),top:h('delt')?.4:0};return{}}
@@ -729,14 +826,10 @@ function chain(v,list,fc,far,hl){
   if(len>4)over.push(pa(Lm.k,'shd'));
   const m=hlMap(v,type,hl);
   if(type==='thigh')over.push(pa(limb(a,b,r1+1,r2+1.5,BF,BB,sd,0,.5).all,far?'shf':'sh'));
+  if(type==='up')over.push(pa(limb(a,b,r1+1.3,r2+1.3,BF,BB,sd,0,.42).all,far?'slf':'sl'));
   if(m.all)over.push(pa(Lm.all,H));if(m.f)over.push(pa(Lm.f,H));if(m.k)over.push(pa(Lm.k,H));
   if(m.top)over.push(pa(limb(a,b,r1,r2,BF,BB,sd,0,m.top).all,H)+ci(a,r1,H));
   if(m.part)over.push(pa(limb(a,b,r1,r2,BF,BB,sd,m.part[0],m.part[1],.4)[m.part[2]],H));
-  if(len>12){
-   if(type==='thigh')over.push(pa(op([ad(lp(.92),sd,-1),ad(lp(.62),sd,1.8),ad(lp(.48),sd,1.2)]),'df'));
-   if(type==='shin')over.push(pa(op([ad(lp(.05),sd,-4),ad(lp(.3),sd,-5.2),ad(lp(.6),sd,-2)]),'df'));
-   if(type==='up'){const q=lp(.38);over.push(pa(`M${P(ad(q,sd,7))}Q${P(ad(ad(q,nz(vs(a,b)),-3),sd,0))} ${P(ad(q,sd,-7.5))}`,'df'))}
-  }
  });
  const draw=c=>shapes.map(x=>x[0]==='p'?pa(x[1],c):ci(x[1],x[2],c)).join('');
  return draw(ol)+draw(sk)+over.join('');
@@ -750,12 +843,12 @@ function torso3(v,J,fc,hl){
  if(v==='S'){
   const Fp=t=>PS(off(t,prof(FT,t))),Bp=t=>PS(off(t,-prof(BT,t))),c2=t=>PS(C(t));
   const reg=(a,b,side)=>{const q=ts.filter(t=>t>=a&&t<=b);return sm(q.map(side).concat(q.map(c2).reverse()))};
-  r+=pa(sm(ts.map(Fp).concat(ts.map(Bp).reverse())),'tso');
+  r+=pa(sm(ts.map(Fp).concat(ts.map(Bp).reverse())),'tso');r+=pa(sm(ts.filter(t=>t>=.18).map(t=>PS(off(t,prof(FT,t)+.6))).concat(ts.filter(t=>t>=.18).map(t=>PS(off(t,-prof(BT,t)-.6))).reverse())),'shirt');
   r+=pa(reg(-.1,1.08,Bp),'shd');
   if(has('chest'))r+=pa(reg(.56,.98,Fp),H);if(has('abs'))r+=pa(reg(.1,.55,Fp),H);
   if(has('lat'))r+=pa(reg(.42,.95,Bp),H);if(has('lumbar'))r+=pa(reg(.1,.44,Bp),H);if(has('glute'))r+=pa(reg(-.1,.22,Bp),H);
   const lo=ts.filter(t=>t<=.2);r+=pa(sm(lo.map(Fp).concat(lo.map(Bp).reverse())),'sh');
-  r+=pa(`M${P(PS(off(.58,prof(FT,.58)-1)))}Q${P(PS(off(.6,5)))} ${P(PS(off(.74,2)))}`,'df');
+  
   const sp=ts.filter(t=>t>=.06&&t<=1).map(t=>PS(off(t,-(prof(BT,t)-4.2))));
   r+=pa(op(sp),'sp')+sp.map(q=>ci(q,1.4,'vt')).join('');
   return{s:r,d:0,neck:PS(C(1.02)),n};
@@ -763,12 +856,12 @@ function torso3(v,J,fc,hl){
  const sec=ts.map(t=>{const pf=PF(off(t,prof(FT,t))),pb=PF(off(t,-prof(BT,t))),pc=PF(C(t));return{t,cx:pc[0],cy:(pf[1]+pb[1])/2,rx:prof(WT,t),ry:Math.max(2.2,Math.abs(pf[1]-pb[1])/2+1.5)}});
  const el=(q,c,k=1,dx=0,rx=0)=>`<ellipse class="${c}" cx="${(q.cx+dx).toFixed(1)}" cy="${q.cy.toFixed(1)}" rx="${(rx||q.rx*k).toFixed(1)}" ry="${q.ry.toFixed(1)}"/>`;
  const rg=(a,b)=>sec.filter(q=>q.t>=a&&q.t<=b),sides=(a,b)=>rg(a,b).map(q=>el(q,H,0,-(q.rx-3.5),4.5)+el(q,H,0,q.rx-3.5,4.5)).join('');
- r+=sec.map(q=>el(q,'ol')).join('')+sec.map(q=>el(q,'sk')).join('');
+ r+=sec.map(q=>el(q,'olsh')).join('')+sec.map(q=>el(q,'shirt')).join('');
  r+=rg(-.1,.18).map(q=>el(q,'sh',1.05)).join('');
  const fv=n[0]>=-.2,upr=Math.abs(n[1])<.6,y=t=>PF(C(t))[1],xc=PF(C(.6))[0];
  if(fv){if(has('chest'))r+=rg(.56,.95).map(q=>el(q,H,.78)).join('');if(has('abs'))r+=rg(.12,.55).map(q=>el(q,H,.42)).join('');if(has('lat'))r+=sides(.45,.9);if(has('glute'))r+=sides(-.05,.15)}
  else{if(has('lat'))r+=rg(.45,.9).map(q=>el(q,H,.85)).join('');if(has('lumbar'))r+=rg(.1,.45).map(q=>el(q,H,.45)).join('');if(has('glute'))r+=rg(-.1,.2).map(q=>el(q,H,.85)).join('')}
- if(upr&&fv)r+=pa(`M${xc} ${y(.7)}Q${xc-10} ${y(.62)} ${xc-16} ${y(.76)}M${xc} ${y(.7)}Q${xc+10} ${y(.62)} ${xc+16} ${y(.76)}M${xc} ${y(.62)}V${y(.16)}M${xc-6} ${y(.47)}H${xc+6}M${xc-6} ${y(.35)}H${xc+6}`,'df');
+ if(upr&&fv)r+=pa(`M${xc-7} ${y(1.02)}Q${xc} ${y(.9)} ${xc+7} ${y(1.02)}`,'df');
  if(upr&&!fv){const q=ts.filter(t=>t>=.06&&t<=.98).map(t=>PF(C(t)));r+=pa(op(q),'sp')+q.map(p=>ci(p,1.4,'vt')).join('')}
  return{s:r,d:(P3[0]+S3[0])/2,neck:PF(C(1)),n,fv};
 }
@@ -812,7 +905,7 @@ function arrow3(v,ex){
 }
 function body(ex,t,g){
  const J=pose3(ex,t),hl=HL[ex.id]||[],fc=ex.face||1;let s='';
- (ex.mv||[]).forEach(([A,B])=>{const q=A.map((v,i)=>lerp(v,B[i],t));s+=`<line class="ac" x1="${q[0]}" y1="${q[1]}" x2="${q[2]}" y2="${q[3]}"/>`});
+ if(PROPS[ex.id])s+=PROPS[ex.id](J);
  if(!g)s+=arrow3('S',ex)+arrow3('F',ex);
  s+=view('S',ex,J,hl,fc)+equip('S',ex,J)+view('F',ex,J,hl,fc)+equip('F',ex,J);
  const j=ANG[ex.id];
