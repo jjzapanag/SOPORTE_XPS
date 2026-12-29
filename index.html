@@ -81,8 +81,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 <header id="top" class="band">
  <div class="wrap">
   <details class="ver" id="ver">
-   <summary><span class="vtag">Versión 2.6</span><span class="vdate">29 dic 2026</span><span class="vbtn">Novedades</span><span class="sync" id="sync">Conectando…</span></summary>
+   <summary><span class="vtag">Versión 2.7</span><span class="vdate">29 dic 2026</span><span class="vbtn">Novedades</span><span class="sync" id="sync">Conectando…</span></summary>
    <ol class="vlog">
+    <li><b>2.7 · 29 dic</b> Temporizador con barra de avance en lugar del círculo; contador más arriba y animación más grande.</li>
     <li><b>2.6 · 29 dic</b> Progreso guardado en tu cuenta: pesos por serie (kg o lb, se guardan en kg), peso corporal, sesiones y fase.</li>
     <li><b>2.5 · 29 dic</b> Avatar de contextura natural, sin musculatura; versión visible arriba.</li>
     <li><b>2.4 · 29 dic</b> Todos los descansos en 1 minuto, en todas las fases y rutinas.</li>
@@ -395,6 +396,27 @@ svg[hidden]{display:none!important}
 #run .ring{width:min(54vw,25vh,240px);margin:4px 0}
 #run #rtime{font-size:clamp(48px,14vw,72px)}
 #run .rst svg{max-height:19vh}
+#run .rbody{justify-content:flex-start;gap:6px;padding-top:6px}
+#run .rmid{align-items:stretch}
+.tc{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:46vw;padding:2px 0}
+#run .rlab{position:static;font-size:15px;font-weight:600;opacity:.95}
+#run #rtime{position:static;display:block;line-height:1;font-size:clamp(48px,14vw,72px)}
+.tbar{position:relative;width:100%;height:16px;border-radius:8px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:4px}
+.tbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#fff;border-radius:8px;transition:width .25s linear}
+.tbar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),rgba(0,0,0,.28) calc(10% - 2px) 10%)}
+#run.k-rest .tbar i{background:#a9f1fa}
+#run.k-work .tbar i{background:#fff}
+.tbar.over i{background:repeating-linear-gradient(45deg,#fff 0 8px,rgba(255,255,255,.6) 8px 16px)}
+.tlab{display:flex;justify-content:space-between;width:100%;font-size:13px;opacity:.85;font-variant-numeric:tabular-nums}
+.rtitle{text-align:center;width:100%}
+#run #rname{font-size:clamp(22px,6.2vw,34px);line-height:1.1}
+#run .rst{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;position:relative}
+.vsw{position:absolute;top:0;right:0;z-index:1;display:flex;border:2px solid rgba(255,255,255,.4);border-radius:12px;overflow:hidden}
+.vsw button{min-height:40px;min-width:64px;border:0;background:transparent;color:#fff;font-weight:600}
+.vsw button[aria-pressed=true]{background:#fff;color:#11171a}
+.vsw[hidden]{display:none}
+#run .rst svg{max-height:100%;height:100%;width:100%}
+#run .rst .msvg{max-height:100%}
 #run #rnext{font-size:14px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #run .rsess{margin-top:6px;padding:4px}
 #run .rsess b{font-size:22px}
@@ -432,14 +454,15 @@ svg[hidden]{display:none!important}
  <div class="rbar"><i id="rbi"></i></div>
  <div class="rbody">
   <div id="rkind"></div>
-  <h2 id="rname"></h2>
-  <div id="rinfo"></div>
   <div class="rmid">
    <button type="button" class="mini" id="mA" aria-label="Ver máquina en grande"><svg class="msvg" viewBox="0 0 320 200" aria-hidden="true"></svg><span></span></button>
-<div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="rb" cx="100" cy="100" r="88"/><circle id="rarc" class="ra" cx="100" cy="100" r="88" stroke-dasharray="552.9" stroke-dashoffset="0"/></svg><output id="rtime" aria-live="off">0:00</output><span id="rlab" class="rlab"></span></div>
+<div class="tc"><span id="rlab" class="rlab"></span><output id="rtime" aria-live="off">0:00</output></div>
    <button type="button" class="mini" id="mB" aria-label="Ver alternativa en grande"><svg class="msvg" viewBox="0 0 320 200" aria-hidden="true"></svg><span></span></button>
   </div>
-  <div class="stage rst"><svg id="rfig" viewBox="0 0 480 180" aria-hidden="true"></svg><svg id="rmach" class="msvg" viewBox="0 0 320 200" role="img" aria-label="Máquina siguiente" hidden></svg></div>
+  <div class="tbar" aria-hidden="true"><i id="rarc"></i></div>
+  <div class="tlab"><span id="rt0">0:00</span><span id="rt1"></span></div>
+  <div class="rtitle"><h2 id="rname"></h2><div id="rinfo"></div></div>
+  <div class="stage rst"><div class="vsw" role="group" aria-label="Vista"><button type="button" id="vS" aria-pressed="true">Lado</button><button type="button" id="vF" aria-pressed="false">Frente</button></div><svg id="rfig" viewBox="0 0 240 180" aria-hidden="true"></svg><svg id="rmach" class="msvg" viewBox="0 0 320 200" role="img" aria-label="Máquina siguiente" hidden></svg></div>
   <div id="rnext"></div>
  </div>
  <div id="lg" class="lg" hidden role="dialog" aria-modal="true" aria-labelledby="lgt">
@@ -1248,7 +1271,7 @@ function clockOn(){if(RUN&&!RUN.since){RUN.since=Date.now();RUN.mk=RUN.since}}
 function clockOff(){if(RUN&&RUN.since){accrue();RUN.acc+=Date.now()-RUN.since;RUN.since=null}}
 function save(){if(RUN)store.set(runKey(),{i:RUN.i,end:RUN.end,start:RUN.start,paused:RUN.paused,left:RUN.left,acc:RUN.acc+(RUN.since?Date.now()-RUN.since:0),ex:RUN.ex,rs:RUN.rs})}
 function startStep(){
- PEEK=null;const s=RUN.S[RUN.i];RUN.paused=false;lastB=-1;
+ PEEK=null;const s=RUN.S[RUN.i];setView(EX[s.id]&&EX[s.id].front?'F':'S');RUN.paused=false;lastB=-1;
  if(s.sec){RUN.end=Date.now()+s.sec*1000}else{RUN.start=Date.now()}
  save();paint();
 }
@@ -1317,7 +1340,7 @@ function mediaUpdate(force){
 function finish(){
  clearInterval(tick);clockOff();store.set(runKey(),{i:RUN.S.length});
  $('run').className='k-rest';$('rkind').textContent='Entrenamiento completo';$('rname').textContent='¡Bien hecho!';
- $('rinfo').textContent='Gym: '+fmtL(RUN.acc/1000)+' en total · '+fmtL(RUN.ex/1000)+' de ejercicio y '+fmtL(RUN.rs/1000)+' de descanso. Toma agua y estira 5 minutos.';$('rtime').textContent='✓';$('rlab').textContent='Sesión terminada';$('rmach').toggleAttribute('hidden',true);$('rfig').toggleAttribute('hidden',false);$('rarc').style.strokeDashoffset=0;$('rnext').textContent='';$('rstep').textContent='';
+ $('rinfo').textContent='Gym: '+fmtL(RUN.acc/1000)+' en total · '+fmtL(RUN.ex/1000)+' de ejercicio y '+fmtL(RUN.rs/1000)+' de descanso. Toma agua y estira 5 minutos.';$('rtime').textContent='✓';setBar(1,'','',false);$('rlab').textContent='Sesión terminada';$('rmach').toggleAttribute('hidden',true);$('rfig').toggleAttribute('hidden',false);$('rnext').textContent='';$('rstep').textContent='';
  $('rmain').textContent='Cerrar';RUN.done=true;sess();saveSession();beep(660,.2);mediaUpdate(true);renderList();
 }
 const MNAME={prensa45:'Prensa 45°',prensaH:'Prensa horizontal',ext:'Extensión de cuádriceps',curl:'Curl femoral',pecho:'Press de pecho',lateral:'Elevación lateral',jalon:'Polea alta (jalón)',remo:'Polea baja (remo)',triceps:'Torre de poleas',crunch:'Máquina abdominal',hiper:'Banco 45°',abd:'Abductores',add:'Aductores',banca:'Banco + barra',b30:'Banco a 30° + mancuernas',b85:'Banco vertical + mancuernas',bflat1:'Banco plano + mancuerna',rack:'Mancuernas',cinta:'Caminadora',eliptica:'Elíptica',bici:'Bicicleta'};
@@ -1331,6 +1354,10 @@ function minis(s,showBig){
  mA.setAttribute('aria-pressed',PEEK===a);mB.setAttribute('aria-pressed',!!b&&PEEK===mB.dataset.k);
 }
 ['mA','mB'].forEach(id=>$(id).addEventListener('click',()=>{const k=$(id).dataset.k;if(!k||!RUN||RUN.done)return;PEEK=PEEK===k?null:k;paint()}));
+let RV=null;
+function setView(v){RV=v;$('rfig').setAttribute('viewBox',v==='F'?'240 0 240 180':'0 0 240 180');$('vS').setAttribute('aria-pressed',v==='S');$('vF').setAttribute('aria-pressed',v==='F')}
+$('vS').addEventListener('click',()=>setView('S'));$('vF').addEventListener('click',()=>setView('F'));
+$('rfig').addEventListener('click',()=>setView(RV==='F'?'S':'F'));
 function paint(){
  const S=RUN.S,s=S[RUN.i],ex=EX[s.id],nx=S.slice(RUN.i+1).find(x=>x.t!=='rest');
  $('run').className='k-'+s.t;
@@ -1343,18 +1370,19 @@ function paint(){
  $('rplus').disabled=!s.sec;
  $('rlab').textContent={set:'Tiempo de tu serie',work:'Tiempo de ejercicio',cardio:'Tiempo de cardio',rest:'Tiempo de descanso'}[s.t];
  const auto=s.t==='rest'&&s.info.startsWith('Ve'),showM=auto||!!PEEK;
- $('rmach').toggleAttribute('hidden',!showM);$('rfig').toggleAttribute('hidden',showM);
+ $('rmach').toggleAttribute('hidden',!showM);$('rfig').toggleAttribute('hidden',showM);document.querySelector('.vsw').hidden=showM;if(!RV)setView(ex.front?'F':'S');
  if(showM)$('rmach').innerHTML=PEEK?MACH[PEEK]():machSvg(s.id);
  minis(s,auto);
  if(RM)frame(ex,1,$('rfig'));
  upd();mediaUpdate(true);
 }
+function setBar(f,a,b,over){$('rarc').style.width=(Math.max(0,Math.min(1,f))*100).toFixed(1)+'%';$('rt0').textContent=a;$('rt1').textContent=b;document.querySelector('.tbar').classList.toggle('over',!!over)}
 function upd(){
  if(!RUN||RUN.done)return;sess();const s=RUN.S[RUN.i];
- if(!s.sec){const el=(Date.now()-RUN.start)/1000;$('rtime').textContent=fmt(el);$('rarc').style.strokeDashoffset=0;mediaUpdate(false);return}
+ if(!s.sec){const el=(Date.now()-RUN.start)/1000;$('rtime').textContent=fmt(el);setBar(Math.min(1,el/SETSEC),fmt(el),'≈ '+fmt(SETSEC),el>SETSEC);mediaUpdate(false);return}
  const rem=RUN.paused?RUN.left:(RUN.end-Date.now())/1000;
  $('rtime').textContent=fmt(rem);
- $('rarc').style.strokeDashoffset=(552.9*(1-Math.max(0,rem)/s.sec)).toFixed(1);
+ {const r=Math.max(0,rem)/s.sec;setBar(s.t==='rest'?r:1-r,fmt(s.sec-Math.max(0,rem)),fmt(s.sec),false)}
  if(RUN.paused)return;
  const c=Math.ceil(rem);if(c<=3&&c>0&&c!==lastB){lastB=c;beep(740,.1)}
  if(rem<=0){beep(990,.45);next();return}
