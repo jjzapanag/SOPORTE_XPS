@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mi plan">
-<title>Plan gym y piscina</title>
-<meta name="claude:search" content="Aplicativo web de entrenamiento para bajar grasa y ganar músculo: plan semanal de gimnasio con máquinas y sesiones diarias de piscina. Cada ejercicio tiene una figura animada que muestra el movimiento, series y repeticiones según la fase, pasos de técnica y checklist del día. Tiene un modo entrenamiento a pantalla completa, pensado para el celular, que cronometra cada serie, cuenta los descansos y los circuitos con avisos de sonido, y un registro de peso con gráfico. Parecido a una app de rutinas de gimnasio o un entrenador personal digital.">
+<title>Plan de gym</title>
+<meta name="claude:search" content="Aplicativo web de entrenamiento para bajar grasa y ganar músculo: plan semanal de gimnasio con máquinas, mancuernas y cardio. Cada ejercicio tiene una figura animada que muestra el movimiento, series y repeticiones según la fase, pasos de técnica y checklist del día. Tiene un modo entrenamiento a pantalla completa, pensado para el celular, que cronometra cada serie, cuenta los descansos y los circuitos con avisos de sonido, y un registro de peso con gráfico. Parecido a una app de rutinas de gimnasio o un entrenador personal digital.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -31,7 +31,17 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 <body>
 
 <style>
-#top{background:var(--pool);color:var(--poolink);padding-bottom:0;padding-top:max(24px,calc(env(safe-area-inset-top,0px) + 12px))}#top h1{font-size:clamp(36px,6vw,52px)}
+#top{background:var(--pool);color:var(--poolink);padding-bottom:0;padding-top:max(24px,calc(env(safe-area-inset-top,0px) + 12px))}.ver{margin:0 0 14px;font-size:14px}
+.ver summary{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;cursor:pointer;min-height:44px}
+.ver summary::-webkit-details-marker{display:none}
+.vtag{background:#fff;color:#0a5562;font-weight:700;border-radius:14px;padding:3px 10px}
+.vdate{opacity:.85}
+.vbtn{border:1.5px solid rgba(255,255,255,.6);border-radius:14px;padding:3px 12px;font-weight:600}
+.ver[open] .vbtn{background:rgba(255,255,255,.18)}
+.vlog{list-style:none;margin:6px 0 0;padding:12px 14px;background:rgba(0,0,0,.18);border-radius:12px;max-height:260px;overflow:auto;max-width:640px}
+.vlog li{margin:4px 0;line-height:1.4}
+.vlog b{display:inline-block;min-width:6.5em}
+#top h1{font-size:clamp(36px,6vw,52px)}
 #top p{margin:8px 0 0;max-width:62ch;opacity:.92}
 .ph{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
 .ph button{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-weight:600}
@@ -46,8 +56,28 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 </style>
 <header id="top" class="band">
  <div class="wrap">
+  <details class="ver" id="ver">
+   <summary><span class="vtag">Versión 2.5</span><span class="vdate">29 dic 2026</span><span class="vbtn">Novedades</span></summary>
+   <ol class="vlog">
+    <li><b>2.5 · 29 dic</b> Avatar de contextura natural, sin musculatura; versión visible arriba.</li>
+    <li><b>2.4 · 29 dic</b> Todos los descansos en 1 minuto, en todas las fases y rutinas.</li>
+    <li><b>2.3 · 29 dic</b> Se quitó la piscina; el domingo es de descanso.</li>
+    <li><b>2.2 · 29 dic</b> Tiempos del entrenamiento en la Isla dinámica y la pantalla bloqueada (Safari).</li>
+    <li><b>2.1 · 28 dic</b> Avatar sin aspecto musculoso.</li>
+    <li><b>2.0 · 27 dic</b> Nuevo avatar con huesos de largo fijo; posiciones y movimientos validados.</li>
+    <li><b>1.8 · 16 dic</b> Miniaturas de la máquina y su alternativa en el temporizador.</li>
+    <li><b>1.7 · 16 dic</b> Sonidos compatibles con iPhone y botón "Probar sonido".</li>
+    <li><b>1.6 · 16 dic</b> Ilustraciones de cada máquina; tiempo de ejercicio y de descanso separados.</li>
+    <li><b>1.5 · 16 dic</b> Tiempo de sesión: transcurrido, restante y total.</li>
+    <li><b>1.4 · 16 dic</b> Avatar visto de lado y de frente.</li>
+    <li><b>1.3 · 16 dic</b> Músculos que trabajan, columna, flecha de dirección y ángulos.</li>
+    <li><b>1.2 · 16 dic</b> Press de banca y ejercicios con mancuernas.</li>
+    <li><b>1.1 · 16 dic</b> Adaptado al iPhone 16 Pro Max; temporizador de series y descansos.</li>
+    <li><b>1.0 · 16 dic</b> Primera versión del plan con ejercicios animados y registro de peso.</li>
+   </ol>
+  </details>
   <h1>Bajar grasa, ganar músculo</h1>
-  <p>Gym de lunes a sábado con las máquinas de Sportlife La Molina, y 1 hora de piscina todos los días. Elige el día, toca un ejercicio y mira cómo se hace.</p>
+  <p>Gym de lunes a sábado con las máquinas de Sportlife La Molina; el domingo descansas. Elige el día, toca un ejercicio y mira cómo se hace.</p>
   <div class="ph" role="group" aria-label="Fase del plan" id="phases"></div>
   <div class="days" role="tablist" id="days"></div>
  </div>
@@ -71,22 +101,22 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .stage{--shirt:#e3e8eb;--shirtf:#bcc6cb;--shl:#7b8990}
 .stage .tso{fill:var(--skin);stroke:var(--skl);stroke-width:1.2;stroke-linejoin:round}
 .stage .shirt,.stage .sl{fill:var(--shirt)}.stage .slf{fill:var(--shirtf)}
-.stage .olsh{fill:var(--shirt);stroke:var(--shl);stroke-width:2.2}
+.stage .olsh{fill:var(--shirt);stroke:var(--shl);stroke-width:1.5}
 .stage .sl,.stage .slf{stroke:var(--shl);stroke-width:1}
 .stage .sp{stroke:#7b8990;stroke-width:1.6;stroke-dasharray:2 2.5}.stage .vt{fill:#7b8990;stroke:none}
 .stage .cb2{stroke:var(--eqc);stroke-width:1.8}
 .stage .sk{fill:var(--skin)}
 .stage .skf{fill:var(--skinf)}
-.stage .ol{fill:var(--skin);stroke:var(--skl);stroke-width:2.2;stroke-linejoin:round}
-.stage .olf{fill:var(--skinf);stroke:var(--skl);stroke-width:2.2;stroke-linejoin:round}
+.stage .ol{fill:var(--skin);stroke:var(--skl);stroke-width:1.5;stroke-linejoin:round}
+.stage .olf{fill:var(--skinf);stroke:var(--skl);stroke-width:1.5;stroke-linejoin:round}
 .stage .tso{fill:var(--skin);stroke:var(--skl);stroke-width:1.2;stroke-linejoin:round}
-.stage .shd{fill:rgba(95,40,15,.13)}
+.stage .shd{fill:rgba(95,40,15,.08)}
 .stage .bar{stroke:#5d686e;stroke-width:4;stroke-linecap:round;fill:none}
 .stage .pad{stroke:#2e353a;stroke-width:10;stroke-linecap:round;fill:none}
 .stage .lbl{fill:var(--mut);font:600 11px Barlow,sans-serif}
 .stage .dv{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
 .stage .sh{fill:var(--short)}.stage .shf{fill:var(--shortf)}
-.stage .hl{fill:var(--hl);opacity:.88}.stage .hlf{fill:var(--hl);opacity:.55}
+.stage .hl{fill:var(--hl)}.stage .hlg{opacity:.42}.stage .hlgf{opacity:.26}
 .stage .df{stroke:rgba(110,50,25,.45);stroke-width:1;fill:none;stroke-linecap:round}
 .stage .sp{stroke:#fff6e6;stroke-width:2;fill:none;stroke-linecap:round}
 .stage .vt{fill:#fff6e6;stroke:#9c6446;stroke-width:.6}
@@ -163,40 +193,18 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
    <div class="prog"><i id="bar"></i></div>
    <div class="small" id="ptxt"></div>
    <button type="button" id="gob">Empezar entrenamiento</button>
-   <div class="sndt"><button type="button" id="ptest">Probar sonido</button><span id="ptestmsg" class="small" hidden>¿No lo escuchaste? Sube el volumen con los botones laterales. Si sigue mudo, abre la página en Safari.</span></div>
+   <div class="sndt"><button type="button" id="ptest">Probar sonido</button><span class="small">En Safari, con el entrenamiento en marcha, el tiempo aparece en la Isla dinámica y en la pantalla bloqueada.</span><span id="ptestmsg" class="small" hidden>¿No lo escuchaste? Sube el volumen con los botones laterales. Si sigue mudo, abre la página en Safari.</span></div>
   </section>
  </div>
 </main>
 
-<style>
-#pool{background:var(--pool);color:#fff}
-#pool .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(16px,3vw,40px)}
-@media(max-width:760px){#pool .grid2{grid-template-columns:minmax(0,1fr)}}
-#pool p{opacity:.92}
-.blocks{display:grid;gap:8px;margin-top:6px}
-.blk{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;background:rgba(255,255,255,.12);border-radius:10px;padding:10px 12px}
-.blk b{font-family:"Barlow Condensed";font-size:26px}
-.timeline{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:14px 0 4px;background:rgba(255,255,255,.2)}
-.timeline i{display:block;height:100%;border-right:2px solid var(--pool)}
-</style>
-<section id="pool" class="band">
- <div class="wrap grid2">
-  <div>
-   <h2 id="pname">Piscina</h2>
-   <p id="pdesc"></p>
-   <p class="small" style="color:#fff;opacity:.85">Si aún no nadas seguido 25 m, cambia los tramos de nado por caminar o trotar en el agua a la altura del pecho (aquajogging). Quema mucho y no castiga rodillas.</p>
-  </div>
-  <div>
-   <div class="timeline" id="ptl"></div>
-   <div class="blocks" id="pblk"></div>
-  </div>
- </div>
-</section>
+
 
 <style>
 #sem .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:18px}
 @media(max-width:640px){#sem .wk{grid-template-columns:minmax(0,1fr)}}
-.wd{border-radius:12px;padding:12px;background:var(--card);min-height:120px}
+.wd{border-radius:12px;padding:12px;background:var(--card);min-height:96px}
+@media(max-width:640px){.wd{min-height:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.wd b{display:inline}}
 .wd b{font-family:"Barlow Condensed";font-size:22px;display:block}
 .wd .g{font-weight:600}
 .wd .p{color:var(--pool);font-weight:600}
@@ -210,8 +218,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 </style>
 <section id="sem" class="band">
  <div class="wrap">
-  <h2>Tu semana: 6 días de gym, 7 de piscina</h2>
-  <p class="small">Haz primero el gym y luego la piscina, o sepáralos en mañana y tarde. Domingo sin pesas.</p>
+  <h2>Tu semana: 6 días de gym y 1 de descanso</h2>
+  <p class="small">Alterna los días A, B y C. El domingo descansa: camina suave 30–45 minutos y estira.</p>
   <div class="wk" id="wk"></div>
   <div class="fases" id="fases"></div>
  </div>
@@ -271,7 +279,7 @@ form button{min-height:44px;align-self:end;padding:0 18px;border-radius:10px;bor
      <li>Déficit de unas 500 a 1000 kcal al día; con 140 kg eso suele dar 0,7 a 1,4 kg por semana.</li>
      <li>Proteína en cada comida (pollo, pescado, huevo, menestras, yogur griego): cerca de 1,6 a 2 g por kg de tu peso meta al día para no perder músculo.</li>
      <li>Medio plato de verduras, un cuarto de proteína, un cuarto de carbohidrato (arroz, papa, camote).</li>
-     <li>Fuera gaseosas, jugos y alcohol. 3 litros de agua al día, más en días de piscina.</li>
+     <li>Fuera gaseosas, jugos y alcohol. 3 litros de agua al día, más en los días de entrenamiento.</li>
      <li>Ideal: un nutricionista que ajuste las calorías a tus análisis.</li>
     </ul>
    </div>
@@ -575,12 +583,12 @@ const EX={
 };
 
 const RX={
- f:['2 × 15 · deja 4 reps en reserva · descanso 90 s','3 × 12 · deja 2–3 en reserva · descanso 75 s','4 × 10 · deja 1–2 en reserva · descanso 60 s'],
- core:['2 × 12','3 × 15','3 × 20'],
- c:['2 rondas · 30 s trabajo / 30 s pausa','3 rondas · 40 s trabajo / 20 s pausa','4 rondas · 45 s trabajo / 15 s pausa'],
+ f:['2 × 15 · deja 4 reps en reserva · descanso 1 min','3 × 12 · deja 2–3 en reserva · descanso 1 min','4 × 10 · deja 1–2 en reserva · descanso 1 min'],
+ core:['2 × 12 · descanso 1 min','3 × 15 · descanso 1 min','3 × 20 · descanso 1 min'],
+ c:['2 rondas · 30 s trabajo / 1 min pausa','3 rondas · 40 s trabajo / 1 min pausa','4 rondas · 45 s trabajo / 1 min pausa'],
  cal:['8 min suave','8 min suave','10 min progresivo'],
  fin:['15 min a ritmo conversable','20 min a ritmo conversable','25 min, últimos 5 más rápido'],
- int:['10 min suave','8 × (30 s fuerte / 90 s suave)','10 × (40 s fuerte / 80 s suave)']
+ int:['10 min suave','8 × (30 s fuerte / 1 min suave)','10 × (40 s fuerte / 1 min suave)']
 };
 const ROLE={f:'Fuerza',core:'Core',c:'Circuito',cal:'Calentamiento',fin:'Cardio final',int:'Intervalos'};
 
@@ -588,15 +596,9 @@ const PLAN={
  A:{n:'Pierna + pecho + hombro',t:'70–75 min',it:[['bici','cal'],['prensa45','f'],['banca','f'],['goblet','f'],['inclMan','f'],['curl','f'],['hombroMan','f'],['eliptica','fin']]},
  B:{n:'Espalda + brazos + core',t:'70–75 min',it:[['cinta','cal'],['jalon','f'],['remoMan','f'],['rdl','f'],['remo','f'],['biceps','f'],['triceps','f'],['crunch','core'],['bici','int']]},
  C:{n:'Circuito quemagrasa',t:'50–60 min',it:[['bici','cal'],['prensaH','c'],['pecho','c'],['jalon','c'],['ext','c'],['abd','c'],['lateral','c'],['remo','c'],['crunch','c'],['cinta','fin']]},
- D:{n:'Descanso de pesas',t:'Solo piscina suave',it:[]}
+ D:{n:'Descanso',t:'Caminata suave',it:[]}
 };
 
-const POOL={
- P1:{n:'Nado continuo suave',d:'Quema grasa a ritmo cómodo y mejora tu resistencia. Debes poder respirar sin ahogarte.',b:[[10,'Caminar o trotar en el agua para calentar'],[35,'Nado continuo: 2 largos nadando + 1 caminando, repite'],[10,'Patada con tabla, suave'],[5,'Estirar en el borde']]},
- P2:{n:'Intervalos en el agua',d:'Sube el pulso en tramos cortos. Es el día que más calorías quema.',b:[[10,'Calentamiento suave nadando o caminando'],[25,'10–12 × (1 largo fuerte + 1 largo suave o 1 min caminando)'],[20,'Aquajogging continuo en lo profundo o a la altura del pecho'],[5,'Estirar']]},
- P3:{n:'Aquafuerza',d:'Ejercicios de fuerza en el agua: el agua quita peso a tus articulaciones.',b:[[15,'Caminata rápida en el agua (altura del pecho)'],[20,'3 rondas: 30 s rodillas al pecho · 30 s patada lateral · 30 s flexiones en el borde · 30 s saltos suaves'],[20,'Nado suave mixto'],[5,'Estirar']]},
- P4:{n:'Recuperación activa',d:'Suave y largo. Ayuda a recuperar las piernas y suma gasto sin cansarte.',b:[[15,'Caminar en el agua'],[30,'Nado muy suave, el estilo que te acomode'],[10,'Flotar y respirar, movilidad de hombros'],[5,'Estirar']]}
-};
 
 const WEEK=[ /* lunes..domingo */
  {d:'Lun',g:'A',p:'P1'},{d:'Mar',g:'B',p:'P2'},{d:'Mié',g:'C',p:'P4'},{d:'Jue',g:'A',p:'P1'},{d:'Vie',g:'B',p:'P2'},{d:'Sáb',g:'C',p:'P3'},{d:'Dom',g:'D',p:'P4'}
@@ -604,7 +606,7 @@ const WEEK=[ /* lunes..domingo */
 const FULL=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 const FASES=[
  {n:'Fase 1 · Semanas 1–3',s:'Adaptación',d:'Aprende cada máquina, pesos cómodos, 2 series. Que nada duela al día siguiente más de lo normal.'},
- {n:'Fase 2 · Semanas 4–8',s:'Construcción',d:'3 series, subes peso cada semana que completes las reps. Intervalos de verdad en bici y piscina.'},
+ {n:'Fase 2 · Semanas 4–8',s:'Construcción',d:'3 series, subes peso cada semana que completes las reps. Intervalos de verdad en la bici.'},
  {n:'Fase 3 · Semanas 9–12',s:'Intensidad',d:'4 series y circuitos más densos. Al terminar, repite el ciclo con pesos nuevos.'}
 ];
 
@@ -641,7 +643,7 @@ function limb(a,b,r1,r2,bf,bb,sd,u0=0,u1=1,pk=.45){
 }
 const sideN=(a,b,fc)=>nz([(b[1]-a[1])*fc,-(b[0]-a[0])*fc]);
 const prof=(tb,t)=>{for(let i=1;i<tb.length;i++)if(t<=tb[i][0]){const [t0,v0]=tb[i-1],[t1,v1]=tb[i],x=(t-t0)/(t1-t0);return v0+(v1-v0)*(1-Math.cos(Math.PI*x))/2}return tb[tb.length-1][1]};
-const FT=[[-.1,5],[.05,11.5],[.25,14],[.45,14],[.68,13],[.86,12],[1.08,5]],BT=[[-.1,8],[.04,13],[.18,12],[.33,10],[.55,10.5],[.78,11.5],[.95,10.5],[1.08,5]];
+const FT=[[-.1,5],[.05,11.5],[.25,14.5],[.45,14.5],[.68,12.5],[.86,11],[1.08,5]],BT=[[-.1,8],[.04,13],[.18,12],[.33,10],[.55,10.5],[.78,11.5],[.95,10.5],[1.08,5]];
 function leg(o,K,fc,far,hl){
  const [p,k,a,f]=K.map(x=>o[x]),C=far?'skf':'sk',sd=sideN(p,k,fc),sd2=sideN(k,a,fc),H=far?'hlf':'hl';
  const th=limb(p,k,10.5,6.5,3.5,3,sd),sh=limb(k,a,6.3,3.8,.8,3.6,sd2,0,1,.3);
@@ -701,7 +703,7 @@ const WZ={banca:{w:30,e:30},inclMan:{w:22,e:28},hombroMan:{e:28,w:24},pecho:{w:2
 const FD={h:100,s:100,e:101,w:103,p:100,k:134,a:134};
 const BAR={banca:26,jalon:10};
 const WT=[[-.1,11],[.05,15],[.35,14.5],[.6,15],[.8,15.5],[.97,15.5],[1.08,8.5]];
-const LIMB={thigh:[10.5,7.2,.8,.8,.45],shin:[6.4,4.4,.2,1.1,.3],foot:[4.4,3.2,.6,.4,.5],up:[6.4,5,.4,.5,.5],fore:[5,3.9,.3,.2,.3]};
+const LIMB={thigh:[8.8,6,.3,.3,.45],shin:[5.4,3.6,.1,.7,.3],foot:[3.9,2.9,.4,.3,.5],up:[5,4.1,.2,.2,.5],fore:[4.1,3.1,.1,.1,.3]};
 const PS=j=>[j[0]+j[2]*.2,j[1]-j[2]*.1];
 const PF=j=>[360-j[2]+(j[0]-110)*.16,j[1]-(j[0]-110)*.07];
 const perp=(a,b)=>{const d=nz(vs(b,a));return[-d[1],d[0]]};
@@ -814,7 +816,7 @@ function hlMap(v,type,hl){
  if(type==='up')return{all:h('bi'),f:h('tri'),top:h('delt')?.4:0};return{};
 }
 function chain(v,list,fc,far,hl){
- const pr=v==='S'?PS:PF,sk=far?'skf':'sk',ol=far?'olf':'ol',H=far?'hlf':'hl',shapes=[],over=[];
+ const pr=v==='S'?PS:PF,sk=far?'skf':'sk',ol=far?'olf':'ol',H='hl',shapes=[],over=[],hp=[];
  list.forEach(([type,a3,b3])=>{
   const [r1,r2,bf,bb,pk]=LIMB[type],a=pr(a3),b=pr(b3),len=Math.hypot(b[0]-a[0],b[1]-a[1]);
   let sd,BF=bf,BB=bb;
@@ -822,17 +824,17 @@ function chain(v,list,fc,far,hl){
   else{const d=nz(vs(b,a));let q=[d[1],-d[0]];const mx=(a[0]+b[0])/2-360;if(Math.abs(q[0])<.25){if(q[1]>0)q=[-q[0],-q[1]]}else if(q[0]*mx<0)q=[-q[0],-q[1]];sd=q;BF=BB=(bf+bb)/2*.8}
   const Lm=limb(a,b,r1,r2,BF,BB,sd,0,1,pk),lp=u=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u)];
   if(type==='foot'){over.unshift(pa(Lm.all,'shoe'));return}
-  shapes.push(['p',Lm.all],['c',a,r1],['c',b,r2]);if(type==='fore')shapes.push(['c',b,4.2]);
+  shapes.push(['p',Lm.all],['c',a,r1],['c',b,r2]);if(type==='fore')shapes.push(['c',b,3.6]);
   if(len>4)over.push(pa(Lm.k,'shd'));
   const m=hlMap(v,type,hl);
-  if(type==='thigh')over.push(pa(limb(a,b,r1+1,r2+1.5,BF,BB,sd,0,.5).all,far?'shf':'sh'));
-  if(type==='up')over.push(pa(limb(a,b,r1+1.3,r2+1.3,BF,BB,sd,0,.42).all,far?'slf':'sl'));
-  if(m.all)over.push(pa(Lm.all,H));if(m.f)over.push(pa(Lm.f,H));if(m.k)over.push(pa(Lm.k,H));
-  if(m.top)over.push(pa(limb(a,b,r1,r2,BF,BB,sd,0,m.top).all,H)+ci(a,r1,H));
-  if(m.part)over.push(pa(limb(a,b,r1,r2,BF,BB,sd,m.part[0],m.part[1],.4)[m.part[2]],H));
+  if(type==='thigh')over.push(pa(limb(a,b,r1+2,r2+2.6,BF,BB,sd,0,.52).all,far?'shf':'sh'));
+  if(type==='up')over.push(pa(limb(a,b,r1+1.6,r2+2,BF,BB,sd,0,.4).all,far?'slf':'sl'));
+  if(m.all)hp.push(pa(Lm.all,H));if(m.f)hp.push(pa(Lm.f,H));if(m.k)hp.push(pa(Lm.k,H));
+  if(m.top)hp.push(pa(limb(a,b,r1,r2,BF,BB,sd,0,m.top).all,H)+ci(a,r1,H));
+  if(m.part)hp.push(pa(limb(a,b,r1,r2,BF,BB,sd,m.part[0],m.part[1],.4)[m.part[2]],H));
  });
  const draw=c=>shapes.map(x=>x[0]==='p'?pa(x[1],c):ci(x[1],x[2],c)).join('');
- return draw(ol)+draw(sk)+over.join('');
+ return draw(ol)+draw(sk)+over.join('')+(hp.length?`<g class="${far?'hlgf':'hlg'}">${hp.join('')}</g>`:'');
 }
 function torso3(v,J,fc,hl){
  const m3=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2],P3=m3(J.pL,J.pR),S3=m3(J.sL,J.sR);
@@ -845,8 +847,10 @@ function torso3(v,J,fc,hl){
   const reg=(a,b,side)=>{const q=ts.filter(t=>t>=a&&t<=b);return sm(q.map(side).concat(q.map(c2).reverse()))};
   r+=pa(sm(ts.map(Fp).concat(ts.map(Bp).reverse())),'tso');r+=pa(sm(ts.filter(t=>t>=.18).map(t=>PS(off(t,prof(FT,t)+.6))).concat(ts.filter(t=>t>=.18).map(t=>PS(off(t,-prof(BT,t)-.6))).reverse())),'shirt');
   r+=pa(reg(-.1,1.08,Bp),'shd');
-  if(has('chest'))r+=pa(reg(.56,.98,Fp),H);if(has('abs'))r+=pa(reg(.1,.55,Fp),H);
-  if(has('lat'))r+=pa(reg(.42,.95,Bp),H);if(has('lumbar'))r+=pa(reg(.1,.44,Bp),H);if(has('glute'))r+=pa(reg(-.1,.22,Bp),H);
+  let g2='';
+  if(has('chest'))g2+=pa(reg(.56,.98,Fp),H);if(has('abs'))g2+=pa(reg(.1,.55,Fp),H);
+  if(has('lat'))g2+=pa(reg(.42,.95,Bp),H);if(has('lumbar'))g2+=pa(reg(.1,.44,Bp),H);if(has('glute'))g2+=pa(reg(-.1,.22,Bp),H);
+  if(g2)r+=`<g class="hlg">${g2}</g>`;
   const lo=ts.filter(t=>t<=.2);r+=pa(sm(lo.map(Fp).concat(lo.map(Bp).reverse())),'sh');
   
   const sp=ts.filter(t=>t>=.06&&t<=1).map(t=>PS(off(t,-(prof(BT,t)-4.2))));
@@ -859,8 +863,12 @@ function torso3(v,J,fc,hl){
  r+=sec.map(q=>el(q,'olsh')).join('')+sec.map(q=>el(q,'shirt')).join('');
  r+=rg(-.1,.18).map(q=>el(q,'sh',1.05)).join('');
  const fv=n[0]>=-.2,upr=Math.abs(n[1])<.6,y=t=>PF(C(t))[1],xc=PF(C(.6))[0];
- if(fv){if(has('chest'))r+=rg(.56,.95).map(q=>el(q,H,.78)).join('');if(has('abs'))r+=rg(.12,.55).map(q=>el(q,H,.42)).join('');if(has('lat'))r+=sides(.45,.9);if(has('glute'))r+=sides(-.05,.15)}
- else{if(has('lat'))r+=rg(.45,.9).map(q=>el(q,H,.85)).join('');if(has('lumbar'))r+=rg(.1,.45).map(q=>el(q,H,.45)).join('');if(has('glute'))r+=rg(-.1,.2).map(q=>el(q,H,.85)).join('')}
+ const band=(a,b,k,dx=0)=>{const q=rg(a,b);if(!q.length)return'';const L=q.map(e=>[e.cx+dx-e.rx*k,e.cy]),R=q.map(e=>[e.cx+dx+e.rx*k,e.cy]).reverse();return pa(sm(L.concat(R)),H)};
+ const sideB=(a,b)=>{const q=rg(a,b);if(!q.length)return'';const mk=sg=>{const o=q.map(e=>[e.cx+sg*e.rx,e.cy]),n=q.map(e=>[e.cx+sg*(e.rx-7),e.cy]).reverse();return pa(sm(o.concat(n)),H)};return mk(-1)+mk(1)};
+ let g3='';
+ if(fv){if(has('chest'))g3+=band(.56,.95,.72);if(has('abs'))g3+=band(.12,.55,.4);if(has('lat'))g3+=sideB(.45,.9);if(has('glute'))g3+=sideB(-.05,.15)}
+ else{if(has('lat'))g3+=band(.45,.9,.85);if(has('lumbar'))g3+=band(.1,.45,.45);if(has('glute'))g3+=band(-.1,.2,.85)}
+ if(g3)r+=`<g class="hlg">${g3}</g>`;
  if(upr&&fv)r+=pa(`M${xc-7} ${y(1.02)}Q${xc} ${y(.9)} ${xc+7} ${y(1.02)}`,'df');
  if(upr&&!fv){const q=ts.filter(t=>t>=.06&&t<=.98).map(t=>PF(C(t)));r+=pa(op(q),'sp')+q.map(p=>ci(p,1.4,'vt')).join('')}
  return{s:r,d:(P3[0]+S3[0])/2,neck:PF(C(1)),n,fv};
@@ -879,7 +887,7 @@ function view(v,ex,J,hl,fc){
  const pr=v==='S'?PS:PF,dep=j=>v==='S'?j[2]:j[0]+2,it=[];
  const T=torso3(v,J,fc,hl);it.push([v==='S'?0:T.d,T.s]);
  const hp=pr(J.h);
- it.push([v==='S'?.05:J.h[0]+.5,pa(limb(T.neck,hp,5.2,4.6,0,0,perp(T.neck,hp)).all,'ol')+pa(limb(T.neck,hp,5.2,4.6,0,0,perp(T.neck,hp)).all,'sk')]);
+ it.push([v==='S'?.05:J.h[0]+.5,pa(limb(T.neck,hp,4.4,4,0,0,perp(T.neck,hp)).all,'ol')+pa(limb(T.neck,hp,4.4,4,0,0,perp(T.neck,hp)).all,'sk')]);
  it.push([v==='S'?.1:J.h[0]+1,headV(hp,v==='S'?T.n:[0,1],v==='S'?0:(T.fv?1:2))]);
  ['L','R'].forEach(X=>{
   const far=v==='S'&&X==='L',g=k=>J[k+X];
@@ -1040,14 +1048,14 @@ function renderPhases(){
  $('fases').innerHTML=FASES.map((f,i)=>`<div class="fase ${i===phase?'on':''}"><h3>${f.s}</h3><div class="small">${f.n}</div><p>${f.d}</p></div>`).join('');
 }
 function renderDays(){
- $('days').innerHTML=WEEK.map((w,i)=>`<button type="button" role="tab" data-i="${i}" aria-selected="${i===sel}" class="${i===todayIdx?'today':''}"><b>${w.d}</b><span>${w.g==='D'?'Piscina':'Día '+w.g}</span></button>`).join('');
- $('wk').innerHTML=WEEK.map((w,i)=>`<div class="wd"><b>${FULL[i]}</b><div class="g">${w.g==='D'?'Sin pesas':'Gym '+w.g+': '+PLAN[w.g].n}</div><div class="p">Piscina: ${POOL[w.p].n}</div></div>`).join('');
+ $('days').innerHTML=WEEK.map((w,i)=>`<button type="button" role="tab" data-i="${i}" aria-selected="${i===sel}" class="${i===todayIdx?'today':''}"><b>${w.d}</b><span>${w.g==='D'?'Descanso':'Día '+w.g}</span></button>`).join('');
+ $('wk').innerHTML=WEEK.map((w,i)=>`<div class="wd"><b>${FULL[i]}</b><div class="g">${w.g==='D'?'Descanso: caminata suave y estiramientos':'Gym '+w.g+': '+PLAN[w.g].n}</div></div>`).join('');
 }
 function doneKey(){return 'done_'+ymd(dateOf(sel))}
 function renderList(){
  const w=WEEK[sel],P=PLAN[w.g];
  $('dname').textContent=(sel===todayIdx?'Hoy · ':'')+FULL[sel]+' — '+P.n;
- $('dmeta').textContent=w.g==='D'?'Hoy no hay pesas. Camina 30–45 min y haz la piscina suave.':`≈ ${Math.round(build().reduce((a,s)=>a+stepDur(s),0)/60)} min de gym · ${P.it.length} bloques · ${ymd(dateOf(sel)).split('-').reverse().join('/')}`;
+ $('dmeta').textContent=w.g==='D'?'Hoy no hay pesas. Camina 30–45 min a ritmo suave y estira 10 minutos.':`≈ ${Math.round(build().reduce((a,s)=>a+stepDur(s),0)/60)} min de gym · ${P.it.length} bloques · ${ymd(dateOf(sel)).split('-').reverse().join('/')}`;
  const done=store.get(doneKey(),[]);
  if(!P.it.length){$('exs').innerHTML='<div class="restday">Día de recuperación: el músculo crece cuando descansas. Estira 10 minutos y duerme bien.</div>';cur='eliptica';}
  else{
@@ -1075,28 +1083,21 @@ function renderDet(){
  <div class="small">Si está ocupada: ${e.alt}</div>`;
  t0=performance.now();lastHalf=-1;if(RM)loop(0);
 }
-function renderPool(){
- const p=POOL[WEEK[sel].p];
- $('pname').textContent='Piscina · '+p.n;
- $('pdesc').textContent=p.d;
- const tot=p.b.reduce((a,b)=>a+b[0],0),op=[1,.75,.5,.3];
- $('ptl').innerHTML=p.b.map((b,i)=>`<i style="width:${b[0]/tot*100}%;background:rgba(255,255,255,${op[i]})"></i>`).join('');
- $('pblk').innerHTML=p.b.map(b=>`<div class="blk"><b>${b[0]} min</b><span>${b[1]}</span></div>`).join('');
-}
-function all(){renderPhases();renderDays();renderList();renderPool()}
+function all(){renderPhases();renderDays();renderList()}
 
 /* ---------- Eventos ---------- */
 $('phases').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;phase=+b.dataset.i;store.set('phase',phase);renderPhases();renderList()});
-$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.i;renderDays();renderList();renderPool()});
+$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.i;renderDays();renderList()});
 $('exs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.id;markCur();renderDet();if(innerWidth<860)$('fig').scrollIntoView({behavior:'smooth',block:'start'})});
 $('exs').addEventListener('change',e=>{const c=e.target;if(!c.dataset.k)return;let d=store.get(doneKey(),[]);d=c.checked?[...new Set([...d,c.dataset.k])]:d.filter(x=>x!==c.dataset.k);store.set(doneKey(),d);renderList()});
 
 /* ---------- Modo entrenamiento: series y descansos ---------- */
-const RXN={f:[[2,15,90],[3,12,75],[4,10,60]],core:[[2,12,45],[3,15,45],[3,20,45]],c:[[2,30,30],[3,40,20],[4,45,15]],cal:[8,8,10],fin:[15,20,25],int:[null,[8,30,90],[10,40,80]]};
+const REST=60;
+const RXN={f:[[2,15,REST],[3,12,REST],[4,10,REST]],core:[[2,12,REST],[3,15,REST],[3,20,REST]],c:[[2,30,REST],[3,40,REST],[4,45,REST]],cal:[8,8,10],fin:[15,20,25],int:[null,[8,30,REST],[10,40,REST]]};
 const KIND={set:'Serie',work:'¡Trabaja!',rest:'Descanso',cardio:'Cardio'};
 function build(){
  const it=PLAN[WEEK[sel].g].it,S=[];let i=0;
- const trans=()=>{if(i<it.length)S.push({t:'rest',id:it[i][0],sec:60,info:'Ve a la siguiente máquina y ajústala'})};
+ const trans=()=>{if(i<it.length)S.push({t:'rest',id:it[i][0],sec:REST,info:'Ve a la siguiente máquina y ajústala'})};
  while(i<it.length){
   const [id,r]=it[i],k=id+'_'+i;
   if(r==='c'){
@@ -1105,7 +1106,7 @@ function build(){
    for(let x=1;x<=R;x++)g.forEach(([gid,gk],j)=>{
     S.push({t:'work',id:gid,sec:w,info:`Ronda ${x} de ${R} · estación ${j+1} de ${g.length}`,k:x===R?gk:null});
     if(j<g.length-1)S.push({t:'rest',id:g[j+1][0],sec:re,info:'Cambia de estación'});
-    else if(x<R)S.push({t:'rest',id:g[0][0],sec:90,info:`Descanso entre rondas · luego ronda ${x+1}`});
+    else if(x<R)S.push({t:'rest',id:g[0][0],sec:REST,info:`Descanso entre rondas · luego ronda ${x+1}`});
    });
    trans();continue;
   }
@@ -1145,7 +1146,7 @@ function unlockAudio(){
 ['pointerdown','touchend','click'].forEach(x=>document.addEventListener(x,unlockAudio,{capture:true,passive:true}));
 function webBeep(f,d){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.35,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 function sound(k,f,d){
- if(!snd)return;const a=SND[k];
+ if(!snd)return;if(keep&&!keep.paused){webBeep(f,d);return}const a=SND[k];
  if(a){try{a.muted=false;a.currentTime=0;const p=a.play();if(p)p.catch(()=>webBeep(f,d));return}catch(e){}}
  webBeep(f,d);
 }
@@ -1189,11 +1190,67 @@ function next(){
  if(RUN.i>=RUN.S.length-1){finish();return}
  RUN.i++;beep(880,.12);startStep();
 }
+
+/* ---------- Isla dinámica / pantalla bloqueada (Media Session de Safari) ---------- */
+const MS='mediaSession' in navigator;
+let keep=null,artKey='',artURL='',lastMs=0;
+function keepOn(){
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ try{
+  if(!keep){keep=new Audio(wavURL([[46,2,.004]]));keep.loop=true;keep.setAttribute('playsinline','');keep.preload='auto'}
+  const p=keep.play();if(p)p.catch(()=>{});
+ }catch(e){}
+ if(!MS)return;
+ const A=(n,f)=>{try{navigator.mediaSession.setActionHandler(n,f)}catch(e){}};
+ A('play',()=>{if(RUN&&!RUN.done&&RUN.paused)$('rmain').click();try{keep.play()}catch(e){}});
+ A('pause',()=>{if(RUN&&!RUN.done&&RUN.S[RUN.i].sec&&!RUN.paused)$('rmain').click();try{keep.play()}catch(e){}mediaUpdate(true)});
+ A('nexttrack',()=>{if(RUN&&!RUN.done)next()});
+ A('previoustrack',()=>{if(RUN&&!RUN.done)$('rback').click()});
+ A('seekforward',()=>{if(RUN&&!RUN.done&&RUN.S[RUN.i].sec)$('rplus').click()});
+}
+function keepOff(){
+ try{keep&&keep.pause()}catch(e){}
+ if(MS){try{navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}catch(e){}}
+}
+function artwork(kind,name,col){
+ const k=kind+'|'+name;if(k===artKey)return artURL;artKey=k;
+ try{
+  const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');
+  g.fillStyle=col;g.fillRect(0,0,512,512);
+  g.fillStyle='rgba(255,255,255,.18)';g.beginPath();g.arc(256,210,150,0,Math.PI*2);g.fill();
+  g.fillStyle='#fff';g.textAlign='center';g.font='700 64px Barlow, -apple-system, sans-serif';g.fillText(kind.toUpperCase(),256,232);
+  g.font='600 34px Barlow, -apple-system, sans-serif';
+  const words=name.split(' ');let line='',y=440,lines=[];
+  words.forEach(w=>{const tst=line?line+' '+w:w;if(g.measureText(tst).width>440){lines.push(line);line=w}else line=tst});lines.push(line);
+  lines.slice(0,2).forEach((l,i)=>g.fillText(l,256,422+i*42));
+  artURL=c.toDataURL('image/png');
+ }catch(e){artURL=''}
+ return artURL;
+}
+function mediaUpdate(force){
+ if(!MS||!RUN)return;const now=Date.now();if(!force&&now-lastMs<4000)return;lastMs=now;
+ try{
+  if(RUN.done){navigator.mediaSession.metadata=new MediaMetadata({title:'Entrenamiento completo',artist:'Gym: '+fmtL(RUN.acc/1000)+' · ejercicio '+fmtL(RUN.ex/1000)+' · descanso '+fmtL(RUN.rs/1000),album:'Plan de gym',artwork:[{src:artwork('Listo','¡Bien hecho!','#0a7b8a'),sizes:'512x512',type:'image/png'}]});navigator.mediaSession.playbackState='paused';return}
+  const s=RUN.S[RUN.i],ex=EX[s.id],col={set:'#11171a',work:'#e14a14',rest:'#0a7b8a',cardio:'#21444e'}[s.t];
+  const rem=s.sec?Math.max(0,RUN.paused?RUN.left:(RUN.end-now)/1000):0;
+  const head=s.t==='rest'?'Descanso':s.t==='set'?'Serie':KIND[s.t].replace(/[¡!]/g,'');
+  navigator.mediaSession.metadata=new MediaMetadata({
+   title:head+(s.sec?' · '+fmt(rem):'')+' — '+ex.n,
+   artist:s.info,
+   album:'Sesión '+fmtL(sessEl())+' · falta '+fmtL(sessRem()),
+   artwork:[{src:artwork(head,ex.n,col),sizes:'512x512',type:'image/png'}]});
+  navigator.mediaSession.playbackState=RUN.paused?'paused':'playing';
+  if(navigator.mediaSession.setPositionState){
+   if(s.sec)navigator.mediaSession.setPositionState({duration:s.sec,position:Math.min(s.sec,Math.max(0,s.sec-rem)),playbackRate:RUN.paused?1e-6:1});
+   else{const el=(now-RUN.start)/1000,d=Math.max(SETSEC,Math.ceil(el/15)*15+15);navigator.mediaSession.setPositionState({duration:d,position:Math.min(d,el),playbackRate:1})}
+  }
+ }catch(e){}
+}
 function finish(){
  clearInterval(tick);clockOff();store.set(runKey(),{i:RUN.S.length});
  $('run').className='k-rest';$('rkind').textContent='Entrenamiento completo';$('rname').textContent='¡Bien hecho!';
- $('rinfo').textContent='Gym: '+fmtL(RUN.acc/1000)+' en total · '+fmtL(RUN.ex/1000)+' de ejercicio y '+fmtL(RUN.rs/1000)+' de descanso. Ahora toca la piscina: '+POOL[WEEK[sel].p].n+'.';$('rtime').textContent='✓';$('rlab').textContent='Sesión terminada';$('rmach').toggleAttribute('hidden',true);$('rfig').toggleAttribute('hidden',false);$('rarc').style.strokeDashoffset=0;$('rnext').textContent='';$('rstep').textContent='';
- $('rmain').textContent='Cerrar';RUN.done=true;sess();beep(660,.2);renderList();
+ $('rinfo').textContent='Gym: '+fmtL(RUN.acc/1000)+' en total · '+fmtL(RUN.ex/1000)+' de ejercicio y '+fmtL(RUN.rs/1000)+' de descanso. Toma agua y estira 5 minutos.';$('rtime').textContent='✓';$('rlab').textContent='Sesión terminada';$('rmach').toggleAttribute('hidden',true);$('rfig').toggleAttribute('hidden',false);$('rarc').style.strokeDashoffset=0;$('rnext').textContent='';$('rstep').textContent='';
+ $('rmain').textContent='Cerrar';RUN.done=true;sess();beep(660,.2);mediaUpdate(true);renderList();
 }
 const MNAME={prensa45:'Prensa 45°',prensaH:'Prensa horizontal',ext:'Extensión de cuádriceps',curl:'Curl femoral',pecho:'Press de pecho',lateral:'Elevación lateral',jalon:'Polea alta (jalón)',remo:'Polea baja (remo)',triceps:'Torre de poleas',crunch:'Máquina abdominal',hiper:'Banco 45°',abd:'Abductores',add:'Aductores',banca:'Banco + barra',b30:'Banco a 30° + mancuernas',b85:'Banco vertical + mancuernas',bflat1:'Banco plano + mancuerna',rack:'Mancuernas',cinta:'Caminadora',eliptica:'Elíptica',bici:'Bicicleta'};
 const ALTM={prensa45:'prensaH',prensaH:'prensa45',ext:'prensaH',lateral:'b85',banca:'pecho',hombroMan:'lateral',goblet:'prensa45',remoMan:'remo',rdl:'hiper',cinta:'eliptica',eliptica:'bici'};
@@ -1222,21 +1279,23 @@ function paint(){
  if(showM)$('rmach').innerHTML=PEEK?MACH[PEEK]():machSvg(s.id);
  minis(s,auto);
  if(RM)frame(ex,1,$('rfig'));
- upd();
+ upd();mediaUpdate(true);
 }
 function upd(){
  if(!RUN||RUN.done)return;sess();const s=RUN.S[RUN.i];
- if(!s.sec){const el=(Date.now()-RUN.start)/1000;$('rtime').textContent=fmt(el);$('rarc').style.strokeDashoffset=0;return}
+ if(!s.sec){const el=(Date.now()-RUN.start)/1000;$('rtime').textContent=fmt(el);$('rarc').style.strokeDashoffset=0;mediaUpdate(false);return}
  const rem=RUN.paused?RUN.left:(RUN.end-Date.now())/1000;
  $('rtime').textContent=fmt(rem);
  $('rarc').style.strokeDashoffset=(552.9*(1-Math.max(0,rem)/s.sec)).toFixed(1);
  if(RUN.paused)return;
  const c=Math.ceil(rem);if(c<=3&&c>0&&c!==lastB){lastB=c;beep(740,.1)}
- if(rem<=0){beep(990,.45);next()}
+ if(rem<=0){beep(990,.45);next();return}
+ mediaUpdate(false);
 }
 function openRun(){
  const S=build();if(!S.length)return;
  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}
+ keepOn();
  const sv=store.get(runKey(),null);
  RUN={S,i:0,paused:false,acc:0,since:null,ex:0,rs:0};
  if(sv&&sv.i>0&&sv.i<S.length){RUN.i=sv.i;RUN.acc=sv.acc||0;RUN.ex=sv.ex||0;RUN.rs=sv.rs||0;if(sv.paused){RUN.paused=true;RUN.left=sv.left}else{RUN.end=sv.end;RUN.start=sv.start}}
@@ -1246,7 +1305,7 @@ function openRun(){
  clearInterval(tick);tick=setInterval(upd,250);
  if(RM)loop(0);
 }
-function closeRun(){clearInterval(tick);if(RUN&&!RUN.done){clockOff();save()}RUN=null;$('run').hidden=true;document.body.style.overflow='';wake(false);renderList()}
+function closeRun(){clearInterval(tick);keepOff();if(RUN&&!RUN.done){clockOff();save()}RUN=null;$('run').hidden=true;document.body.style.overflow='';wake(false);renderList()}
 $('gob').addEventListener('click',openRun);
 $('rx').addEventListener('click',closeRun);
 $('rre').addEventListener('click',()=>{if(!RUN)return;RUN.done=false;RUN.i=0;RUN.acc=0;RUN.ex=0;RUN.rs=0;RUN.since=Date.now();RUN.mk=RUN.since;tick&&clearInterval(tick);tick=setInterval(upd,250);startStep()});
