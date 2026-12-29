@@ -81,8 +81,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 <header id="top" class="band">
  <div class="wrap">
   <details class="ver" id="ver">
-   <summary><span class="vtag">Versión 2.7</span><span class="vdate">29 dic 2026</span><span class="vbtn">Novedades</span><span class="sync" id="sync">Conectando…</span></summary>
+   <summary><span class="vtag">Versión 2.8</span><span class="vdate">29 dic 2026</span><span class="vbtn">Novedades</span><span class="sync" id="sync">Conectando…</span></summary>
    <ol class="vlog">
+    <li><b>2.8 · 29 dic</b> Vista de lado y de frente juntas en una sola ventana del temporizador.</li>
     <li><b>2.7 · 29 dic</b> Temporizador con barra de avance en lugar del círculo; contador más arriba y animación más grande.</li>
     <li><b>2.6 · 29 dic</b> Progreso guardado en tu cuenta: pesos por serie (kg o lb, se guardan en kg), peso corporal, sesiones y fase.</li>
     <li><b>2.5 · 29 dic</b> Avatar de contextura natural, sin musculatura; versión visible arriba.</li>
@@ -462,7 +463,7 @@ svg[hidden]{display:none!important}
   <div class="tbar" aria-hidden="true"><i id="rarc"></i></div>
   <div class="tlab"><span id="rt0">0:00</span><span id="rt1"></span></div>
   <div class="rtitle"><h2 id="rname"></h2><div id="rinfo"></div></div>
-  <div class="stage rst"><div class="vsw" role="group" aria-label="Vista"><button type="button" id="vS" aria-pressed="true">Lado</button><button type="button" id="vF" aria-pressed="false">Frente</button></div><svg id="rfig" viewBox="0 0 240 180" aria-hidden="true"></svg><svg id="rmach" class="msvg" viewBox="0 0 320 200" role="img" aria-label="Máquina siguiente" hidden></svg></div>
+  <div class="stage rst"><svg id="rfig" viewBox="12 6 360 168" aria-hidden="true"></svg><svg id="rmach" class="msvg" viewBox="0 0 320 200" role="img" aria-label="Máquina siguiente" hidden></svg></div>
   <div id="rnext"></div>
  </div>
  <div id="lg" class="lg" hidden role="dialog" aria-modal="true" aria-labelledby="lgt">
@@ -1004,8 +1005,8 @@ function arrow3(v,ex){
 function body(ex,t,g){
  const J=pose3(ex,t),hl=HL[ex.id]||[],fc=ex.face||1;let s='';
  if(PROPS[ex.id])s+=PROPS[ex.id](J);
- if(!g)s+=arrow3('S',ex)+arrow3('F',ex);
- s+=view('S',ex,J,hl,fc)+equip('S',ex,J)+view('F',ex,J,hl,fc)+equip('F',ex,J);
+ if(!g)s+=arrow3('S',ex);
+ s+=view('S',ex,J,hl,fc)+equip('S',ex,J)+`<g transform="translate(${FOFF} 0)">`+(g?'':arrow3('F',ex))+view('F',ex,J,hl,fc)+equip('F',ex,J)+'</g>';
  const j=ANG[ex.id];
  if(j&&!g&&!ex.front){const [n1,n2]=NB[j],Jp=PS(J[j+'R']),v1=nz(vs(PS(J[n1+'R']),Jp)),v2=nz(vs(PS(J[n2+'R']),Jp));
   const deg=Math.round(Math.acos(Math.max(-1,Math.min(1,v1[0]*v2[0]+v1[1]*v2[1])))*180/Math.PI/5)*5,cr=v1[0]*v2[1]-v1[1]*v2[0],bi=nz([v1[0]+v2[0],v1[1]+v2[1]]),tp=ad(Jp,bi,27);
@@ -1053,8 +1054,11 @@ function bodyOld(ex,t,g){
  return g?`<g class="gh">${s}</g>`:s;
 }
 function stack(t){const y=118-t*26;return `<path class="t" d="M200 30v136M226 30v136"/><line class="cb" x1="213" y1="30" x2="213" y2="${y}"/><rect class="stk" x="203" y="${y}" width="20" height="44" rx="3"/>`}
+let FOFF=0;
 function frame(ex,t,el){
- let s='<path class="fl" d="M8 166h224M248 166h224"/><path class="dv" d="M240 8V170"/><text class="lbl" x="10" y="16">De lado</text><text class="lbl" x="250" y="16">De frente</text>'+ex.st+(ex.stack?stack(t):'');
+ const comp=!!el&&el.id==='rfig';FOFF=comp?-56:0;
+ let s=comp?'<path class="fl" d="M14 166h222M244 166h124"/><path class="dv" d="M240 10V170"/><text class="lbl" x="18" y="18">De lado</text><text class="lbl" x="248" y="18">De frente</text>':'<path class="fl" d="M8 166h224M248 166h224"/><path class="dv" d="M240 8V170"/><text class="lbl" x="10" y="16">De lado</text><text class="lbl" x="250" y="16">De frente</text>';
+ s+=ex.st+(ex.stack?stack(t):'');
  if(RM)s+=body(ex,0,1)+body(ex,1,0);else s+=body(ex,t,0);
  (el||$('fig')).innerHTML=s;
 }
@@ -1271,7 +1275,7 @@ function clockOn(){if(RUN&&!RUN.since){RUN.since=Date.now();RUN.mk=RUN.since}}
 function clockOff(){if(RUN&&RUN.since){accrue();RUN.acc+=Date.now()-RUN.since;RUN.since=null}}
 function save(){if(RUN)store.set(runKey(),{i:RUN.i,end:RUN.end,start:RUN.start,paused:RUN.paused,left:RUN.left,acc:RUN.acc+(RUN.since?Date.now()-RUN.since:0),ex:RUN.ex,rs:RUN.rs})}
 function startStep(){
- PEEK=null;const s=RUN.S[RUN.i];setView(EX[s.id]&&EX[s.id].front?'F':'S');RUN.paused=false;lastB=-1;
+ PEEK=null;const s=RUN.S[RUN.i];RUN.paused=false;lastB=-1;
  if(s.sec){RUN.end=Date.now()+s.sec*1000}else{RUN.start=Date.now()}
  save();paint();
 }
@@ -1354,10 +1358,6 @@ function minis(s,showBig){
  mA.setAttribute('aria-pressed',PEEK===a);mB.setAttribute('aria-pressed',!!b&&PEEK===mB.dataset.k);
 }
 ['mA','mB'].forEach(id=>$(id).addEventListener('click',()=>{const k=$(id).dataset.k;if(!k||!RUN||RUN.done)return;PEEK=PEEK===k?null:k;paint()}));
-let RV=null;
-function setView(v){RV=v;$('rfig').setAttribute('viewBox',v==='F'?'240 0 240 180':'0 0 240 180');$('vS').setAttribute('aria-pressed',v==='S');$('vF').setAttribute('aria-pressed',v==='F')}
-$('vS').addEventListener('click',()=>setView('S'));$('vF').addEventListener('click',()=>setView('F'));
-$('rfig').addEventListener('click',()=>setView(RV==='F'?'S':'F'));
 function paint(){
  const S=RUN.S,s=S[RUN.i],ex=EX[s.id],nx=S.slice(RUN.i+1).find(x=>x.t!=='rest');
  $('run').className='k-'+s.t;
@@ -1370,7 +1370,7 @@ function paint(){
  $('rplus').disabled=!s.sec;
  $('rlab').textContent={set:'Tiempo de tu serie',work:'Tiempo de ejercicio',cardio:'Tiempo de cardio',rest:'Tiempo de descanso'}[s.t];
  const auto=s.t==='rest'&&s.info.startsWith('Ve'),showM=auto||!!PEEK;
- $('rmach').toggleAttribute('hidden',!showM);$('rfig').toggleAttribute('hidden',showM);document.querySelector('.vsw').hidden=showM;if(!RV)setView(ex.front?'F':'S');
+ $('rmach').toggleAttribute('hidden',!showM);$('rfig').toggleAttribute('hidden',showM);
  if(showM)$('rmach').innerHTML=PEEK?MACH[PEEK]():machSvg(s.id);
  minis(s,auto);
  if(RM)frame(ex,1,$('rfig'));
